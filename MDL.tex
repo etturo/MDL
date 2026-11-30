@@ -1,0 +1,82 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{fullpage, amsmath, amsthm, fourier}
+
+\setlength\parindent{0pt}
+
+\renewcommand{\warning}{{\fontencoding{U}\fontfamily{futs}\selectfont\char49}}
+\newcommand{\blocco}[2]{\par\medskip\noindent\textit{#1.} #2\par\medskip}
+\newcommand{\importante}[1]{\blocco{\warning\ Importante}{#1}}
+\newcommand{\definizione}[1]{\blocco{Definizione}{#1}}
+\newcommand{\proposizione}[1]{\blocco{Proposizione}{#1}}
+\newcommand{\esempio}[1]{\blocco{Esempio}{#1}}
+
+\title{\textsc{Appunti di Matematica Discreta e Logica}}
+\author{\textsc{Ettore Turini}\\\textsc{Università degli Studi di Firenze}}
+\date{{\small \textsc{Anno accademico 2026-2027}}}
+
+\begin{document}
+
+	\maketitle
+
+	\newpage
+
+	\tableofcontents
+
+	\newpage
+
+	\section{Insiemi}
+
+	Un insieme è una collezione di oggetti.
+
+	Un insieme viene denotato da una lettera maiuscola.
+
+	\esempio{
+		$\mathbb{N} = \{0, 1, 2, 3, \dots\}$, $\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$, $\mathbb{Q} = \left\{\frac{a}{b} \mid a,b \in \mathbb{Z},\ b \neq 0\right\}$.
+	}
+
+	Un elemento di un insieme si denota con una lettera minuscola ($a \in A$ si legge come l'elemento col simbolo $a$ \textit{appartiene} all'insieme $A$).
+
+	L'insieme che non contiene alcun elemento si chiama \textbf{Insieme Vuoto}, si denota con $\emptyset$.
+
+	Un insieme si può definire in più modi:
+	\begin{enumerate}
+		\item Elencando i suoi elementi: $A = \{6, 7, 8, 9, 10, 11\} = \{6, \dots, 11\}$.
+		\item Dando una proprietà caratteristica dell'insieme: $A = \{n \in \mathbb{N} \mid 5 < n < 20\} = \{n \in \mathbb{Z} \mid 6 \le n \le 19\}$.
+	\end{enumerate}
+
+	\importante{
+		L'ordine non è importante nelle graffe, nemmeno le ripetizioni.
+	}
+
+	\esempio{
+		$\{1, 2, 3\} = \{3, 2, 1\} = \{3, 3, 1, 2, 1\}$.
+	}
+
+	\definizione{
+		Siano $A$ e $B$ due insiemi. Diremo che $A$ è \textbf{sottoinsieme} di $B$ se ogni elemento di $A$ appartiene a $B$.
+	}
+
+	\[
+	A \subseteq B \iff \forall a \in A,\ a \in B
+	\]
+
+	L'inclusione è \textbf{propria} e scriveremo $A \subset B$, se $\exists b \in B \mid b \notin A$.
+
+	\proposizione{
+		Per qualsiasi insieme, l'insieme vuoto è sottoinsieme di tale insieme: $\forall A,\ \emptyset \subseteq A$.
+	}
+
+	\begin{proof}
+		Non esiste alcun elemento $b \in \emptyset$, quindi l'implicazione $b \in \emptyset \implies b \in A$ è vacuamente vera e tutti gli elementi di $\emptyset$ appartengono ad $A$.
+	\end{proof}
+
+	\esempio{
+		$A = \{a_1, a_2, a_3\}$, i suoi sottoinsiemi sono:
+		\[
+		\emptyset,\ \{a_1\},\ \{a_2\},\ \{a_3\},\ \{a_1, a_2\},\ \{a_1, a_3\},\ \{a_2, a_3\},\ \{a_1, a_2, a_3\}
+		\]
+	}
+
+\end{document}
