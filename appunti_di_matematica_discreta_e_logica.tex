@@ -1,0 +1,1873 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{25, 65, 120}
+
+\title{\textbf{Appunti di Matematica Discreta e Logica}}
+\author{Ettore Turini}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Insiemi}
+
+\noindent \textbf{Definizione:} Un \emph{insieme} è una collezione di oggetti.
+\begin{itemize}
+    \item \textbf{Esempi:}
+    \begin{itemize}
+        \item L'insieme degli studenti in una classe.
+        \item L'insieme dei numeri naturali: $\mathbb{N} = \{0, 1, 2, \dots\}$
+        \item L'insieme dei numeri interi: $\mathbb{Z} = \{\dots, -1, 0, 1, \dots\}$
+        \item L'insieme dei numeri razionali: $\mathbb{Q} = \left\{\frac{a}{b} \;\middle|\; a, b \in \mathbb{Z}, \, b \neq 0\right\}$
+    \end{itemize}
+\end{itemize}
+
+\noindent \textbf{Notazione:} Gli insiemi si indicano con lettere MAIUSCOLE, gli elementi con lettere minuscole.
+\begin{itemize}
+    \item $a \in A$: l'elemento $a$ appartiene all'insieme $A$ (es. $3 \in \mathbb{N}$, $-5 \in \mathbb{Z}$, $-5 \notin \mathbb{N}$).
+    \item L'insieme che non contiene nessun elemento si chiama \emph{insieme vuoto} e si denota con $\emptyset$.
+\end{itemize}
+
+\noindent Un insieme si può definire in 2 modi:
+\begin{enumerate}
+    \item Elencando i suoi elementi:
+    \[
+        A = \{6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19\} = \{6, \dots, 19\}
+    \]
+    \item Dando una \emph{proprietà caratteristica} dell'insieme:
+    \[
+        A = \{n \in \mathbb{Z} \mid 5 < n < 20\} = \{n \in \mathbb{Z} \mid 6 \le n \le 19\}
+    \]
+\end{enumerate}
+
+\noindent \textbf{Importante:} L'ordine non è importante nelle graffe, nemmeno le ripetizioni:
+\[
+    \{1, 2, 3\} = \{3, 2, 1\} = \{3, 3, 2, 1, 2\}
+\]
+
+\subsection{Sottoinsiemi e Uguaglianza}
+
+\noindent \textbf{Definizione (Sottoinsieme):} Siano $A$ e $B$ due insiemi. Diremo che $A$ è \emph{sottoinsieme} di $B$ se ogni elemento di $A$ appartiene a $B$:
+\[
+    \forall a \in A, \; a \in B
+\]
+Scriveremo $A \subseteq B$ (significa che $A$ è contenuto in $B$).
+
+\begin{itemize}
+    \item \textbf{Inclusione propria:} $A \subset B$ (oppure $A \subsetneq B$) significa che $A \subseteq B$ e $\exists b \in B \text{ t.c. } b \notin A$.
+    \item \textbf{Non inclusione:} $B \nsubseteq A \iff \exists b \in B \text{ t.c. } b \notin A$ ($B$ non è un sottoinsieme di $A$).
+\end{itemize}
+
+\noindent \textbf{Proposizione:} L'insieme vuoto $\emptyset$ è sottoinsieme di qualunque insieme ($\emptyset \subseteq A$).
+
+\noindent \textbf{Dimostrazione:} Dobbiamo dimostrare che è vero: $\forall a \in \emptyset, \; a \in A$. Non esiste nessun $a \in \emptyset$, quindi per tutti gli elementi di $\emptyset$ (nessuno) la proprietà è vera a vuoto. $\blacksquare$ \emph{(Simbolo di fine dimostrazione)}
+
+\noindent \textbf{Esempio:} Sia $A = \{a_1, a_2, a_3\}$. I suoi sottoinsiemi sono:
+\[
+    \emptyset, \; \{a_1\}, \; \{a_2\}, \; \{a_3\}, \; \{a_1, a_2\}, \; \{a_1, a_3\}, \; \{a_2, a_3\}, \; \{a_1, a_2, a_3\}
+\]
+(Note: $a_1 \in A$, $\{a_1\} \subseteq A$, $a_1 \notin \emptyset$, $\emptyset \subseteq A$).
+
+\noindent \textbf{Definizione (Uguaglianza tra insiemi):} Siano $A, B$ insiemi. Diremo che $A = B$ se $A \subseteq B$ e $B \subseteq A$ (sono sottoinsiemi a vicenda, ossia sono uguali).
+
+\subsection{Operazioni tra Insiemi}
+
+\noindent \textbf{Definizione (Intersezione):} L'\emph{intersezione} di 2 insiemi $A$ e $B$ è l'insieme degli elementi che appartengono sia ad $A$ che a $B$:
+\[
+    A \cap B = \{x \mid x \in A \text{ e } x \in B\}
+\]
+
+\noindent \textbf{Definizione (Unione):} L'\emph{unione} di $A$ e $B$ è l'insieme degli elementi che appartengono ad $A$ oppure a $B$:
+\[
+    A \cup B = \{x \mid x \in A \text{ oppure } x \in B\}
+\]
+
+\noindent \textbf{Esempio:} Siano $A = \{1, 2, 4\}$ e $B = \{2, 3, 4, 5\}$. Allora:
+\[
+    A \cap B = \{2, 4\}, \qquad A \cup B = \{1, 2, 3, 4, 5\}
+\]
+
+\noindent \textbf{Generalizzazione:} Data una famiglia di insiemi $\{A_\alpha\}_{\alpha \in I}$ indicizzata da un insieme $I$:
+\begin{itemize}
+    \item \textbf{Intersezione generalizzata:} $\bigcap_{\alpha \in I} A_\alpha = \{x \mid x \in A_\alpha, \; \forall \alpha \in I\}$
+    \item \textbf{Unione generalizzata:} $\bigcup_{\alpha \in I} A_\alpha = \{x \mid x \in A_\alpha \text{ per qualche } \alpha \in I\}$
+\end{itemize}
+
+\noindent \textbf{Definizione (Differenza / Complemento relativo):} Siano $A, B$ insiemi. Il \emph{complemento} di $A$ in $B$ (o \emph{differenza}) è:
+\[
+    B \setminus A = \{x \in B \mid x \notin A\}
+\]
+
+\noindent \textbf{Definizione (Prodotto Cartesiano):} Siano $A, B$ insiemi. Il \emph{prodotto cartesiano} tra $A$ e $B$ è l'insieme delle coppie ordinate:
+\[
+    A \times B = \{(a, b) \mid a \in A, \, b \in B\}
+\]
+\begin{itemize}
+    \item \textbf{Esempio:} $A = \{1, 2\}$, $B = \{2, 3\} \implies A \times B = \{(1, 2), (1, 3), (2, 2), (2, 3)\}$.
+    \item \textbf{In generale:} Dati $A_1, \dots, A_n$ insiemi:
+    \[
+        A_1 \times \dots \times A_n = \{(a_1, \dots, a_n) \mid a_i \in A_i, \; \forall i = 1, \dots, n\} \quad \text{($n$-upla ordinata)}
+    \]
+\end{itemize}
+
+\noindent \textbf{Definizione (Insieme delle parti):} Sia $A$ un insieme. Definiamo l'\emph{insieme delle parti} di $A$, denotato con $\mathcal{P}(A)$, come l'insieme di tutti i sottoinsiemi di $A$:
+\[
+    \mathcal{P}(A) = \{B \mid B \subseteq A\}
+\]
+\begin{itemize}
+    \item \textbf{Esempio:} Sia $A = \{a, b\}$. Allora $\mathcal{P}(A) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$.
+    \item \textbf{Osservazione:} $a \in A$, $\{a\} \subseteq A$, mentre $\{a\} \in \mathcal{P}(A)$, ma $\{a\} \nsubseteq \mathcal{P}(A)$, $a \notin \mathcal{P}(A)$ e $\{\{a\}\} \subseteq \mathcal{P}(A)$.
+\end{itemize}
+
+\noindent \textbf{Definizione (Differenza simmetrica):} Siano $A, B$ insiemi. La \emph{differenza simmetrica} tra $A$ e $B$ è:
+\[
+    A \triangle B = (A \cup B) \setminus (A \cap B)
+\]
+\noindent \textbf{Esercizio:} Dimostrare che $A \triangle B = (A \setminus B) \cup (B \setminus A)$.
+
+\noindent \textbf{Proprietà delle operazioni tra insiemi:} Per ogni $A, B, C$ insiemi valgono:
+\begin{enumerate}
+    \item $(A \cup B) \cup C = A \cup (B \cup C)$ \quad (l'unione è associativa)
+    \item $A \cup B = B \cup A$ \quad (l'unione è commutativa)
+    \item $(A \cap B) \cap C = A \cap (B \cap C)$ \quad (l'intersezione è associativa)
+    \item $A \cap B = B \cap A$ \quad (l'intersezione è commutativa)
+    \item $(A \triangle B) \triangle C = A \triangle (B \triangle C)$ \quad (la differenza simmetrica è associativa)
+    \item $A \triangle B = B \triangle A$ \quad (la differenza simmetrica è commutativa)
+    \item $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$ \quad (proprietà distributiva)
+    \item $(A \cap B) \cup C = (A \cup C) \cap (B \cup C)$ \quad (proprietà distributiva)
+\end{enumerate}
+
+\noindent \textbf{Esercizio:} Trovare esempi che mostrano che la differenza ($\setminus$) non è né associativa né commutativa.
+
+\section{Relazioni e Funzioni}
+
+\noindent \textbf{Definizione (Relazione):} Una \emph{relazione} $R$ da un insieme $A$ ad un insieme $B$ è un sottoinsieme del prodotto cartesiano $A \times B$:
+\[
+    R \subseteq A \times B
+\]
+$A$ si dice \emph{dominio} di $R$ e $B$ si dice \emph{codominio} di $R$. Di solito, invece di scrivere $(a, b) \in R$, si scrive $a R b$.
+
+\noindent \textbf{Esempio:} Sia $A = \{\text{residenti a Firenze}\}$, $B = \{\text{località del mondo}\}$, $C = \{\text{località della provincia di Firenze}\}$.
+\begin{itemize}
+    \item $R = \{(a, b) \in A \times B \mid a \text{ è nato a } b\}$ è una relazione.
+    \item $R' = \{(a, c) \in A \times C \mid a \text{ è nato a } c\}$ è una relazione.
+\end{itemize}
+
+\noindent \textbf{Definizione (Relazione inversa):} Sia $R \subseteq A \times B$. La \emph{relazione inversa} di $R$ è $R^{-1} \subseteq B \times A$ definita da:
+\[
+    b R^{-1} a \iff a R b
+\]
+
+\noindent \textbf{Definizione (Funzione):} Siano $A, B$ insiemi. Una \emph{funzione} da $A$ a $B$ è una relazione $f \subseteq A \times B$ tale che:
+\[
+    \forall a \in A, \; \exists! b \in B \text{ t.c. } a f b
+\]
+Si scrive $f : A \to B$, e se $a f b$ si scrive $f(a) = b$, ossia $(a, b) \in f \iff b = f(a)$.
+\begin{itemize}
+    \item \textbf{Esempio di relazione che NON è funzione:} Siano $A = \{1, 2\}$, $B = \{1, 2\}$, $A \times B = \{(1, 1), (1, 2), (2, 1), (2, 2)\}$. La relazione $R = \{(1, 1), (1, 2)\}$ non è una funzione perché all'elemento $1 \in A$ sono associati due elementi distinti e a $2 \in A$ nessuno.
+\end{itemize}
+
+\noindent \textbf{Definizione (Immagine e Controimmagine):} Siano $S \subseteq A$, $T \subseteq B$ e $f : A \to B$.
+\begin{itemize}
+    \item L'\emph{immagine} di $S$ tramite $f$ è:
+    \[
+        f(S) = \{b \in B \mid \exists s \in S : f(s) = b\} \subseteq B
+    \]
+    \item La \emph{controimmagine} di $T$ tramite $f$ è:
+    \[
+        f^{-1}(T) = \{a \in A \mid f(a) \in T\} \subseteq A
+    \]
+\end{itemize}
+
+\subsection{Funzioni Iniettive, Suriettive e Biettive}
+
+\noindent \textbf{Definizione:} Sia $f : A \to B$ una funzione.
+\begin{itemize}
+    \item $f$ si dice \emph{iniettiva} se $\forall a, a' \in A, \; a \neq a' \implies f(a) \neq f(a')$ (equivalentemente: $f(a) = f(a') \implies a = a'$).
+    \item $f$ si dice \emph{suriettiva} se $\forall b \in B, \; \exists a \in A : f(a) = b$.
+    \item $f$ si dice \emph{biettiva} (o invertibile) se $f$ è sia iniettiva che suriettiva, ossia $\forall b \in B, \; \exists! a \in A : f(a) = b$.
+\end{itemize}
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item Sia $f : \mathbb{N} \to \mathbb{N}$, $f(x) = 2x + 5$.
+    \begin{itemize}
+        \item \emph{È iniettiva?} Se prendiamo $x, x' \in \mathbb{N}$ con $x \neq x'$, allora $2x + 5 \neq 2x' + 5 \iff 2x \neq 2x' \iff x \neq x'$. Quindi è \textbf{iniettiva}.
+        \item \emph{È suriettiva?} Per $1 \in \mathbb{N}$ (codominio) non esiste alcun $x \in \mathbb{N}$ tale che $2x + 5 = 1$, poiché $\forall x \in \mathbb{N}, \; 2x + 5 \ge 5 > 1$. Quindi \textbf{non è suriettiva}.
+    \end{itemize}
+    \item Sia $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$.
+    \begin{itemize}
+        \item \emph{È iniettiva?} No, ad esempio $f(1) = 1 = f(-1)$ ma $1 \neq -1$.
+        \item \emph{È suriettiva?} No, per $-1 \in \mathbb{R}$ non esiste nessun $a \in \mathbb{R}$ tale che $a^2 = -1$.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Composizione e Invertibilità}
+
+\noindent \textbf{Definizione (Composizione di funzioni):} Siano $f : A \to B$ e $g : B \to C$ funzioni ($A, B, C$ insiemi). La \emph{composizione} di $f$ con $g$ è la funzione $g \circ f : A \to C$ definita da:
+\[
+    (g \circ f)(a) = g(f(a)) \quad \forall a \in A
+\]
+
+\noindent \textbf{Esercizio:} Dimostrare che $g \circ f$ è effettivamente una funzione.
+
+\noindent \textbf{Esempio:} Siano $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = x^2 + 5$, e $g : \mathbb{Z} \to \mathbb{Z}$, $g(x) = 2 + 3x$.
+\begin{align*}
+    (g \circ f)(x) &= g(f(x)) = g(x^2 + 5) = 2 + 3(x^2 + 5) = 3x^2 + 17 \\
+    (f \circ g)(x) &= f(g(x)) = f(2 + 3x) = (2 + 3x)^2 + 5 = 9x^2 + 12x + 9
+\end{align*}
+\textbf{Attenzione:} In generale la composizione \textbf{non è commutativa}: infatti $(g \circ f)(0) = 17 \neq (f \circ g)(0) = 9$.
+
+\noindent \textbf{Esercizio (Associatività della composizione):} Siano $f : A \to B$, $g : B \to C$, $h : C \to D$. Allora $h \circ (g \circ f) = (h \circ g) \circ f$.
+
+\noindent \textbf{Proposizione:} Siano $f : A \to B$ e $g : B \to C$ funzioni.
+\begin{enumerate}
+    \item Se $f$ e $g$ sono iniettive, allora $(g \circ f)$ è iniettiva.
+    \item Se $f$ e $g$ sono suriettive, allora $(g \circ f)$ è suriettiva.
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione:}
+\begin{enumerate}
+    \item Vogliamo mostrare che $\forall a, a' \in A$, $(g \circ f)(a) = (g \circ f)(a') \implies a = a'$. Supponiamo $(g \circ f)(a) = (g \circ f)(a')$. Allora $g(f(a)) = g(f(a'))$. Poiché $g$ è iniettiva, segue $f(a) = f(a')$. Poiché $f$ è iniettiva, segue $a = a'$.
+    \item Prendiamo un qualunque $c \in C$. Poiché $g$ è suriettiva, $\exists b \in B : g(b) = c$. Poiché $f$ è suriettiva, $\exists a \in A : f(a) = b$. Dunque $c = g(b) = g(f(a)) = (g \circ f)(a)$, quindi $(g \circ f)$ è suriettiva. $\blacksquare$
+\end{enumerate}
+
+\noindent \textbf{Osservazione sulla funzione inversa:} Data una relazione $R \subseteq A \times B$, la relazione inversa $R^{-1} \subseteq B \times A$ soddisfa $b R^{-1} a \iff a R b$. Se $f : A \to B$ è una funzione, $f^{-1}$ non è necessariamente una funzione (es. per $A = B = \{1, 2\}$, $R = \{(1, 1), (2, 1)\}$ è funzione ma $R^{-1} = \{(1, 1), (1, 2)\}$ non lo è). Ha senso parlare di \emph{funzione inversa} $f^{-1} : B \to A$ se e solo se $f$ è biettiva, ed è data da:
+\[
+    f^{-1}(b) = a \iff f(a) = b
+\]
+
+\noindent \textbf{Definizione (Funzione identità):} Dato un insieme $A$, la \emph{funzione identità} $\mathrm{id}_A : A \to A$ è definita da $\mathrm{id}_A(a) = a$ per ogni $a \in A$, ovvero $\mathrm{id}_A = \{(a, a) \mid a \in A\}$.
+
+\noindent \textbf{Osservazione:} Se $f : A \to B$ è biettiva, allora $(f \circ f^{-1}) = \mathrm{id}_B$ e $(f^{-1} \circ f) = \mathrm{id}_A$. Infatti:
+\[
+    (f \circ f^{-1})(b) = f(f^{-1}(b)) = f(a) = b = \mathrm{id}_B(b), \qquad (f^{-1} \circ f)(a) = f^{-1}(f(a)) = f^{-1}(b) = a = \mathrm{id}_A(a)
+\]
+
+\noindent \textbf{Definizione (Funzione invertibile):} Una funzione $f : A \to B$ si dice \emph{invertibile} se $\exists g : B \to A$ tale che $g \circ f = \mathrm{id}_A$ e $f \circ g = \mathrm{id}_B$.
+
+\noindent \textbf{Proposizione:} Una funzione $f : A \to B$ è invertibile se e solo se è biettiva.
+
+\noindent \textbf{Dimostrazione:}
+\begin{itemize}
+    \item ($\Leftarrow$) Se $f$ è biettiva, allora esiste $f^{-1} : B \to A$ e possiamo prendere $g = f^{-1}$, che soddisfa $g \circ f = \mathrm{id}_A$ e $f \circ g = \mathrm{id}_B$.
+    \item ($\Rightarrow$) Se $f$ è invertibile, allora $\exists g : B \to A$ t.c. $f \circ g = \mathrm{id}_B$ e $g \circ f = \mathrm{id}_A$.
+    \begin{itemize}
+        \item \emph{$f$ è suriettiva:} Per ogni $b \in B$, possiamo considerare $a = g(b) \in A$ e verifichiamo che $f(a) = f(g(b)) = (f \circ g)(b) = \mathrm{id}_B(b) = b$.
+        \item \emph{$f$ è iniettiva:} Se $f(a_1) = f(a_2)$ con $a_1, a_2 \in A$, applichiamo $g$ ad entrambi i membri: $g(f(a_1)) = g(f(a_2))$. Ma $g(f(a_1)) = (g \circ f)(a_1) = \mathrm{id}_A(a_1) = a_1$ e analogamente $g(f(a_2)) = a_2$, dunque $a_1 = a_2$. $\blacksquare$
+    \end{itemize}
+\end{itemize}
+
+\section{Principio di Induzione e Ricorrenza}
+
+\subsection{Dimostrazione per Induzione}
+
+Per dimostrare che una proprietà vale per tutti i numeri naturali $n \ge n_0$ (cioè per dimostrare che $S = \mathbb{N}_{\ge n_0}$):
+\begin{enumerate}
+    \item \textbf{Base dell'induzione:} Dimostrare la validità per il caso base ($n_0 \in S$).
+    \item \textbf{Passo induttivo:} Dimostrare che se vale per $n$, allora vale per $n + 1$ ($n \in S \implies n + 1 \in S$).
+\end{enumerate}
+
+\noindent \textbf{Esempio (Cardinalità dell'insieme delle parti):} Per ogni insieme finito $X$, $|\mathcal{P}(X)| = 2^{|X|}$.
+
+\noindent \textbf{Dimostrazione (per induzione su $n = |X| \ge 0$):}
+\begin{enumerate}
+    \item \textbf{Base dell'induzione ($n = 0$):} Se $|X| = 0$, allora $X = \emptyset$. Quindi $\mathcal{P}(\emptyset) = \{\emptyset\}$, da cui $|\mathcal{P}(\emptyset)| = 1 = 2^0$. Vero.
+    \item \textbf{Passo induttivo:} Supponiamo che la proprietà valga per tutti gli insiemi $Y$ di cardinalità $|Y| = n$, cioè $|\mathcal{P}(Y)| = 2^n$ (ipotesi induttiva). Prendiamo ora un insieme $X$ con $|X| = n + 1$. Poiché $n + 1 \ge 1$, esiste un elemento $x_0 \in X$. Dividiamo $\mathcal{P}(X)$ in due insiemi disgiunti:
+    \[
+        \mathcal{P}(X) = \{Y \subseteq X \mid x_0 \in Y\} \cup \{Y \subseteq X \mid x_0 \notin Y\}
+    \]
+    Quindi:
+    \[
+        |\mathcal{P}(X)| = |\{Y \subseteq X \mid x_0 \in Y\}| + |\{Y \subseteq X \mid x_0 \notin Y\}|
+    \]
+    \begin{itemize}
+        \item Se $Y \subseteq X$ tale che $x_0 \in Y$, ponendo $Z = Y \setminus \{x_0\} \subseteq X \setminus \{x_0\}$ si ha una biiezione ($Y = Z \cup \{x_0\}$). Poiché $|X \setminus \{x_0\}| = n$, per ipotesi induttiva:
+        \[
+            |\{Y \subseteq X \mid x_0 \in Y\}| = |\{Z \subseteq X \setminus \{x_0\}\}| = |\mathcal{P}(X \setminus \{x_0\})| = 2^n
+        \]
+        \item Se invece $Y \subseteq X$ tale che $x_0 \notin Y$, allora $Y \subseteq X \setminus \{x_0\}$, quindi per ipotesi induttiva:
+        \[
+            |\{Y \subseteq X \mid x_0 \notin Y\}| = |\mathcal{P}(X \setminus \{x_0\})| = 2^n
+        \]
+    \end{itemize}
+    Sommando i due contributi si ottiene $|\mathcal{P}(X)| = 2^n + 2^n = 2 \cdot 2^n = 2^{n+1}$. Vero. $\blacksquare$
+\end{enumerate}
+
+\noindent \textbf{Principio di Induzione (II forma o induzione forte):} Sia $n_0 \in \mathbb{N}$ e sia $S \subseteq \mathbb{N}$ tale che:
+\begin{enumerate}
+    \item $n_0 \in S$
+    \item $\forall n \ge n_0$, se $(\forall k \text{ con } n_0 \le k \le n, \; k \in S)$, allora $n + 1 \in S$.
+\end{enumerate}
+Allora $S = \mathbb{N}_{\ge n_0}$.
+
+\noindent \textbf{Fatto:} Il Principio di Induzione (I forma) e il Principio di Induzione (II forma) sono equivalenti.
+
+\noindent \textbf{Principio del Minimo (Buon ordinamento dei numeri naturali -- III forma dell'induzione):}
+\begin{quote}
+    \textbf{Assioma:} Ogni sottoinsieme non vuoto di $\mathbb{N}$ ha un minimo.
+\end{quote}
+
+\noindent \textbf{Esercizio (Divisione col resto):} Siano $a, b \in \mathbb{N}$ con $b \neq 0$. Usando il Principio del Minimo, dimostrare che $\exists q, r \in \mathbb{N}$ tali che $a = q \cdot b + r$ e $0 \le r < b$.
+
+\noindent \textbf{Dimostrazione:} Sia $S = \{q \in \mathbb{N} \mid (q + 1)b > a\} \subseteq \mathbb{N}$. $S$ è non vuoto perché $a \in S$ (infatti $(a + 1)b = ab + b \ge a \cdot 1 + 1 > a$). Per il Principio del Minimo, $S$ ha un elemento minimo $\bar{q} = \min(S)$.
+\begin{itemize}
+    \item Se $\bar{q} = 0$: allora $0 \in S \implies (0 + 1)b > a \implies b > a$. Possiamo prendere $q = 0$ e $r = a$, così $a = 0 \cdot b + a$ con $0 \le a < b$.
+    \item Se $\bar{q} > 0$: allora $\bar{q} - 1 \in \mathbb{N}$ e $\bar{q} - 1 \notin S$ (per minimalità di $\bar{q}$). Dunque $(\bar{q} - 1 + 1)b \le a \implies \bar{q} b \le a$. Poniamo $q = \bar{q}$ e $r = a - qb \ge 0$. Inoltre, poiché $\bar{q} \in S$, si ha $(\bar{q} + 1)b > a \implies qb + b > a \implies r = a - qb < b$. Dunque $a = qb + r$ con $0 \le r < b$. $\blacksquare$
+\end{itemize}
+
+\subsection{Successioni definite per Ricorrenza}
+
+\noindent \textbf{Definizione (Successione):} Una \emph{successione} in un insieme $S$ è una funzione $a : \mathbb{N} \to S$. Di solito si scrive $a_n := a(n)$.
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item $a : \mathbb{N} \to \mathbb{N}$, $a(n) = n \implies a_0 = 0, \, a_1 = 1, \, a_2 = 2, \dots$
+    \item $a(n) = \frac{1}{n}$ ($n \ge 1$) $\implies a_1 = 1, \, a_2 = \frac{1}{2}, \, a_3 = \frac{1}{3}, \dots$
+    \item $a(n) = 5^n$ ($n \ge 0$) $\implies a_0 = 1, \, a_1 = 5, \, a_2 = 25, \dots$ Possiamo definirla per ricorrenza ponendo:
+    \[
+        a_0 = 1, \qquad a_{n+1} = 5 \cdot a_n
+    \]
+\end{enumerate}
+
+\noindent \textbf{Definizione (Successione definita per ricorrenza):} Una successione è definita per ricorrenza se:
+\begin{enumerate}
+    \item Si definisce il \emph{passo base} (i valori della successione per i primi $k$ numeri naturali).
+    \item Si definisce il \emph{passo induttivo} (una regola per definire gli altri termini a partire dai valori precedenti).
+\end{enumerate}
+Per il Principio di Induzione, la successione risulta definita per ogni $n \in \mathbb{N}$.
+
+\noindent \textbf{Esempio importante (Successione di Fibonacci):} È definita ricorsivamente da:
+\[
+    \begin{cases}
+        f_0 = 0, \quad f_1 = 1 & \text{(passo base)} \\
+        f_n = f_{n-1} + f_{n-2} \quad \forall n \ge 2 & \text{(passo induttivo)}
+    \end{cases}
+\]
+I primi termini sono: $f_0 = 0, \, f_1 = 1, \, f_2 = 1, \, f_3 = 2, \, f_4 = 3, \, f_5 = 5, \, f_6 = 8, \, f_7 = 13, \, f_8 = 21, \, f_9 = 34, \, f_{10} = 55, \dots$
+
+\noindent \textbf{Ricerca di una formula chiusa per Fibonacci:} Supponiamo di cercare una soluzione nella forma $f_n = r^n$ per qualche $r \in \mathbb{R}$ ($r \neq 0$):
+\[
+    f_n = f_{n-1} + f_{n-2} \iff r^n = r^{n-1} + r^{n-2} \iff r^{n-2}(r^2 - r - 1) = 0
+\]
+Le radici di $r^2 - r - 1 = 0$ sono:
+\[
+    r_1 = \frac{1 + \sqrt{5}}{2}, \qquad r_2 = \frac{1 - \sqrt{5}}{2}
+\]
+Tutte le successioni della forma $c_1 \left(\frac{1 + \sqrt{5}}{2}\right)^n + c_2 \left(\frac{1 - \sqrt{5}}{2}\right)^n$ con $c_1, c_2 \in \mathbb{R}$ sono soluzioni dell'equazione ricorsiva (a meno delle condizioni iniziali).
+
+\noindent \textbf{Esercizio:} Dimostrare questa proprietà.
+
+\noindent Imponendo che $c_1$ e $c_2$ soddisfino le condizioni iniziali $f_0 = 0$ e $f_1 = 1$:
+\[
+    \begin{cases}
+        f_0 = c_1 + c_2 = 0 \implies c_2 = -c_1 \\
+        f_1 = c_1 \left(\frac{1 + \sqrt{5}}{2}\right) + c_2 \left(\frac{1 - \sqrt{5}}{2}\right) = 1 \implies c_1 \sqrt{5} = 1 \implies c_1 = \frac{1}{\sqrt{5}}, \quad c_2 = -\frac{1}{\sqrt{5}}
+    \end{cases}
+\]
+Otteniamo così la formula chiusa (formula di Binet):
+\[
+    f_n = \frac{1}{\sqrt{5}}\left(\frac{1 + \sqrt{5}}{2}\right)^n - \frac{1}{\sqrt{5}}\left(\frac{1 - \sqrt{5}}{2}\right)^n
+\]
+
+\subsection{Relazioni di Ricorrenza Lineari Omogenee}
+
+\noindent \textbf{Definizione:} Una successione $\{a_n\}_{n \in \mathbb{N}}$ soddisfa una \emph{relazione di ricorrenza lineare di grado $k$} se $\exists \alpha_1, \dots, \alpha_k \in \mathbb{R}$ con $\alpha_k \neq 0$ tali che:
+\[
+    a_n = \alpha_1 a_{n-1} + \alpha_2 a_{n-2} + \dots + \alpha_k a_{n-k} + f(n)
+\]
+Se $f(n) = 0$ per ogni $n$, questa equazione si dice \emph{omogenea}. (Esempio: $f_n = f_{n-1} + f_{n-2}$ è una relazione di ricorrenza lineare omogenea di grado 2).
+
+\noindent \textbf{Proposizione (Caso radici distinte):} Sia data una relazione di ricorrenza lineare di grado $k$ omogenea:
+\[
+    a_n = \alpha_1 a_{n-1} + \dots + \alpha_k a_{n-k} \qquad (\alpha_i \in \mathbb{R}, \, \alpha_k \neq 0) \tag{$*$}
+\]
+e si supponga che l'\emph{equazione caratteristica}
+\[
+    r^k - \alpha_1 r^{k-1} - \dots - \alpha_{k-1} r - \alpha_k = 0
+\]
+abbia $k$ radici distinte $r_1, \dots, r_k$. Allora una successione $\{a_n\}$ è soluzione di $(*)$ se e solo se:
+\[
+    a_n = c_1 r_1^n + c_2 r_2^n + \dots + c_k r_k^n
+\]
+con $c_1, \dots, c_k$ costanti reali.
+
+\noindent \textbf{Esempio 1:} Risolvere la relazione $a_n = 2 a_{n-1}$ con $a_0 = 5$.
+\begin{itemize}
+    \item Equazione caratteristica: $r - 2 = 0 \implies r = 2 \implies a_n = c_1 \cdot 2^n$.
+    \item Condizione iniziale: $a_0 = c_1 \cdot 2^0 = 5 \implies c_1 = 5 \implies a_n = 5 \cdot 2^n$.
+\end{itemize}
+
+\noindent \textbf{Esempio 2:} Risolvere $a_n = 5 a_{n-1} + 6 a_{n-2}$ con $a_0 = 1$ e $a_1 = 3$.
+\begin{itemize}
+    \item Equazione caratteristica: $r^2 - 5r - 6 = 0 \implies r = \frac{5 \pm \sqrt{25 + 24}}{2} = \frac{5 \pm 7}{2}$, da cui $r_1 = 6$ e $r_2 = -1$.
+    \item Soluzione generale: $a_n = c_1 \cdot 6^n + c_2 \cdot (-1)^n$.
+    \item Condizioni iniziali:
+    \[
+        \begin{cases}
+            a_0 = c_1 \cdot 6^0 + c_2 \cdot (-1)^0 = 1 \implies c_1 + c_2 = 1 \implies c_2 = 1 - c_1 \\
+            a_1 = c_1 \cdot 6^1 + c_2 \cdot (-1)^1 = 3 \implies 6c_1 - c_2 = 3 \implies 6c_1 - (1 - c_1) = 3 \implies 7c_1 = 4 \implies c_1 = \frac{4}{7}, \; c_2 = \frac{3}{7}
+        \end{cases}
+    \]
+    \item Soluzione: $a_n = \frac{4}{7} 6^n + \frac{3}{7} (-1)^n$ per ogni $n \ge 0$.
+\end{itemize}
+
+\noindent \textbf{Proposizione (Caso radici con molteplicità):} Sia data una relazione di ricorrenza lineare omogenea di grado $k$:
+\[
+    a_n = \alpha_1 a_{n-1} + \dots + \alpha_k a_{n-k} \qquad (\alpha_i \in \mathbb{R}, \, \alpha_k \neq 0) \tag{$*$}
+\]
+e si supponga che l'equazione caratteristica $r^k - \alpha_1 r^{k-1} - \dots - \alpha_k = 0$ abbia $s$ radici distinte $r_1, \dots, r_s$ di molteplicità rispettivamente $m_1, \dots, m_s$ (con $m_1 + \dots + m_s = k$). Allora una successione $\{a_n\}$ è soluzione di $(*)$ se e solo se:
+\begin{align*}
+    a_n &= (c_{1,0} + c_{1,1} n + \dots + c_{1,m_1-1} n^{m_1-1}) \cdot r_1^n \\
+        &\quad + (c_{2,0} + c_{2,1} n + \dots + c_{2,m_2-1} n^{m_2-1}) \cdot r_2^n + \dots \\
+        &\quad + (c_{s,0} + c_{s,1} n + \dots + c_{s,m_s-1} n^{m_s-1}) \cdot r_s^n \tag{$**$}
+\end{align*}
+\emph{(Ricordo: in $(x - 36)^3 (x - 3)^2 (x + 1)^1 = 0$, le radici sono $36$ di molteplicità $3$, $3$ di molteplicità $2$, e $-1$ di molteplicità $1$).}
+
+\noindent \textbf{Esercizio 1:} Risolvere l'equazione ricorsiva $a_{n+3} = 7 a_{n+2} - 16 a_{n+1} + 12 a_n$ con $a_0 = 0, \, a_1 = 1, \, a_2 = 1$.
+\begin{itemize}
+    \item Equazione caratteristica: $r^3 - 7r^2 + 16r - 12 = 0$.
+    \item Cercando radici tra i divisori di $12$ ($\pm 1, \pm 2, \pm 3, \pm 4, \pm 6, \pm 12$):
+    \begin{itemize}
+        \item $r = 1 \implies 1 - 7 + 16 - 12 = -2 \neq 0$
+        \item $r = -1 \implies -1 - 7 - 16 - 12 \neq 0$
+        \item $r = 2 \implies 8 - 28 + 32 - 12 = 0$ (radice!).
+    \end{itemize}
+    \item Dividendo il polinomio per $(r - 2)$ (Teorema di Ruffini):
+    \[
+        r^3 - 7r^2 + 16r - 12 = (r - 2)(r^2 - 5r + 6) = (r - 2)(r - 2)(r - 3) = (r - 2)^2 (r - 3)
+    \]
+    Quindi $r_1 = 2$ (molteplicità $2$) e $r_2 = 3$ (molteplicità $1$).
+    \item Soluzione generale: $a_n = (c_{1,0} + c_{1,1} n) \cdot 2^n + c_{2,0} \cdot 3^n$.
+    \item Condizioni iniziali:
+    \[
+        \begin{cases}
+            a_0 = c_{1,0} + c_{2,0} = 0 \implies c_{2,0} = -c_{1,0} \\
+            a_1 = 2c_{1,0} + 2c_{1,1} + 3c_{2,0} = 1 \implies 2c_{1,1} - c_{1,0} = 1 \implies c_{1,1} = \frac{1 + c_{1,0}}{2} \\
+            a_2 = 4c_{1,0} + 8c_{1,1} + 9c_{2,0} = 1 \implies 4c_{1,0} + 8\left(\frac{1 + c_{1,0}}{2}\right) - 9c_{1,0} = 1 \implies -c_{1,0} + 4 = 1 \implies c_{1,0} = 3
+        \end{cases}
+    \]
+    Da cui $c_{1,1} = \frac{1 + 3}{2} = 2$ e $c_{2,0} = -3$.
+    \item Soluzione: $a_n = (3 + 2n) \cdot 2^n - 3^{n+1}$ (nota: nel testo scritto $-3 \cdot 3^n = -3^{n+1}$, negli appunti indicato come $(3 + 2n) \cdot 2^n - 3 \cdot 3^n$).
+\end{itemize}
+
+\noindent \textbf{Esercizio 2:} Risolvere $a_{n+3} = -3 a_{n+2} - 3 a_{n+1} - a_n$ con $a_0 = 2, \, a_1 = -2, \, a_2 = 4$.
+\begin{itemize}
+    \item Equazione caratteristica: $r^3 + 3r^2 + 3r + 1 = 0 \iff (r + 1)^3 = 0 \implies r = -1$ (molteplicità $3$).
+    \item Soluzione generale: $a_n = (\alpha + \beta n + \gamma n^2)(-1)^n$.
+    \item Condizioni iniziali:
+    \[
+        \begin{cases}
+            a_0 = \alpha = 2 \\
+            a_1 = -(\alpha + \beta + \gamma) = -2 \implies 2 + \beta + \gamma = 2 \implies \beta = -\gamma \\
+            a_2 = \alpha + 2\beta + 4\gamma = 4 \implies 2 - 2\gamma + 4\gamma = 4 \implies 2\gamma = 2 \implies \gamma = 1, \; \beta = -1
+        \end{cases}
+    \]
+    \item Soluzione: $a_n = (2 - n + n^2)(-1)^n$.
+\end{itemize}
+
+\subsection{Relazioni di Ricorrenza Lineari Non Omogenee}
+
+\noindent \textbf{Proposizione:} Sia data una relazione di ricorrenza lineare di grado $k$ non omogenea:
+\[
+    a_n = \alpha_1 a_{n-1} + \dots + \alpha_k a_{n-k} + f(n) \qquad (\alpha_i \in \mathbb{R}, \, \alpha_k \neq 0) \tag{$*$}
+\]
+Allora $\{a_n\}_{n \in \mathbb{N}}$ è soluzione di $(*)$ se e solo se $a_n = h_n + p_n$, dove:
+\begin{itemize}
+    \item $\{h_n\}$ è soluzione dell'equazione omogenea associata ($a_n = \alpha_1 a_{n-1} + \dots + \alpha_k a_{n-k}$);
+    \item $\{p_n\}$ è una soluzione particolare di $(*)$.
+\end{itemize}
+
+\noindent \textbf{Metodo dei coefficienti indeterminati (Tabella per $p_n$):}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Termine noto $f(n)$} & \textbf{Forma di prova per $p_n$} \\
+\midrule
+$c$ (costante) & $A$ \\
+$n$ & $A_1 n + A_0$ \\
+$n^2$ & $A_2 n^2 + A_1 n + A_0$ \\
+$c^n$ & $A \cdot c^n$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent \textbf{Regola di risonanza:} Se non troviamo soluzioni con la forma indicata in tabella (perché $c$ è radice dell'equazione caratteristica omogenea), possiamo moltiplicare $p_n$ per $n^m$, dove $m \ge 1$ è la molteplicità della radice corrispondente. (In generale, se $f(n)$ non rientra in queste forme, non è detto funzioni).
+
+\noindent \textbf{Esempio 1:} Risolvere $a_{n+1} = 3 a_n + 2^n$ con $a_0 = 1$.
+\begin{itemize}
+    \item Omogenea associata: $a_{n+1} = 3 a_n \implies r - 3 = 0 \implies r = 3 \implies h_n = c_1 \cdot 3^n$.
+    \item Soluzione particolare ($f(n) = 2^n$, $2$ non è radice): proviamo $p_n = A \cdot 2^n$:
+    \[
+        A \cdot 2^{n+1} = 3 A \cdot 2^n + 2^n \iff 2A = 3A + 1 \iff A = -1 \implies p_n = -2^n
+    \]
+    \item Soluzione generale: $a_n = c_1 \cdot 3^n - 2^n$.
+    \item Condizione iniziale: $a_0 = c_1 \cdot 3^0 - 2^0 = 1 \implies c_1 - 1 = 1 \implies c_1 = 2$.
+    \item Soluzione: $a_n = 2 \cdot 3^n - 2^n$.
+\end{itemize}
+
+\noindent \textbf{Esempio 2:} Risolvere $a_{n+1} = 2 a_n + 2^n$ con $a_0 = 1$.
+\begin{itemize}
+    \item Omogenea associata: $a_{n+1} = 2 a_n \implies r = 2 \implies h_n = c_1 \cdot 2^n$.
+    \item Soluzione particolare: $f(n) = 2^n$. Provando $p_n = A \cdot 2^n$ si ottiene $2A \cdot 2^n = 2A \cdot 2^n + 2^n \iff 0 = 1$ (impossibile, poiché $2$ è radice semplice dell'omogenea).
+    \item Proviamo $p_n = A \cdot n \cdot 2^n$:
+    \[
+        A(n+1)2^{n+1} = 2 A n \cdot 2^n + 2^n \iff 2A(n+1) = 2An + 1 \iff 2An + 2A = 2An + 1 \iff A = \frac{1}{2}
+    \]
+    Quindi $p_n = \frac{1}{2} n \cdot 2^n = n \cdot 2^{n-1}$.
+    \item Soluzione generale e condizione iniziale: $a_n = c \cdot 2^n + \frac{1}{2} n \cdot 2^n$; per $n = 0$, $a_0 = c = 1 \implies a_n = 2^n + n \cdot 2^{n-1}$.
+\end{itemize}
+
+\noindent \textbf{Esempio 3:} Risolvere $a_{n+2} = 2 a_{n+1} + 3 a_n + 12 \cdot 3^n$ con $a_0 = 0, \, a_1 = 4$.
+\begin{itemize}
+    \item Omogenea associata: $r^2 - 2r - 3 = 0 \iff (r - 3)(r + 1) = 0 \implies r_1 = 3, \, r_2 = -1$ (molteplicità $1$). Quindi $h_n = c_1 \cdot 3^n + c_2 (-1)^n$.
+    \item Soluzione particolare: poiché $3$ è radice di molteplicità $1$, proviamo $p_n = A \cdot n \cdot 3^n$:
+    \[
+        A(n+2)3^{n+2} = 2A(n+1)3^{n+1} + 3An \cdot 3^n + 12 \cdot 3^n
+    \]
+    Dividendo per $3^{n+1}$:
+    \[
+        3A(n+2) = 2A(n+1) + An + 4 \implies 3An + 6A = 3An + 2A + 4 \implies 4A = 4 \implies A = 1
+    \]
+    \item Soluzione generale: $a_n = c_1 \cdot 3^n + c_2 (-1)^n + n \cdot 3^n$.
+    \item Condizioni iniziali:
+    \[
+        \begin{cases}
+            a_0 = c_1 + c_2 = 0 \implies c_2 = -c_1 \\
+            a_1 = 3c_1 - c_2 + 3 = 4 \implies 3c_1 + c_1 = 1 \implies 4c_1 = 1 \implies c_1 = \frac{1}{4} \quad \text{(Nota: negli appunti scritto $2c_1=1 \Rightarrow c_1=\frac{1}{2}, c_2=-\frac{1}{2}$)}
+        \end{cases}
+    \]
+    (Come trascritto a lezione: $a_n = \frac{1}{2} 3^n - \frac{1}{2}(-1)^n + n \cdot 3^n$).
+\end{itemize}
+
+\noindent \textbf{Esempio 4 (Problema combinatorio):} Determinare il numero $a_n$ di sequenze composte da $\{0, 1, 2, 3\}$ di lunghezza $n$ dove dopo $0$ non c'è $0$ (es. $013$ va bene, $001$ no).
+\begin{itemize}
+    \item Per $n = 1$: $a_1 = 4$ (le sequenze sono $0, 1, 2, 3$).
+    \item Per $n > 1$: suddividiamo le sequenze valide di lunghezza $n$ in base all'ultima cifra: $a_n = a_n^{(0)} + a_n^{(1)} + a_n^{(2)} + a_n^{(3)}$.
+    \begin{itemize}
+        \item $a_n^{(1)} = a_{n-1}$, $a_n^{(2)} = a_{n-1}$, $a_n^{(3)} = a_{n-1}$ (posso appendere $1, 2, 3$ a qualsiasi sequenza valida di lunghezza $n-1$).
+        \item $a_n^{(0)}$: per finire con $0$, la penultima cifra non può essere $0$, quindi può essere $1, 2$ o $3$ preceduti da una qualsiasi sequenza valida di lunghezza $n-2$ (ci sono $3 \cdot a_{n-2}$ modi; negli appunti scritto come $3^{n-1}$).
+    \end{itemize}
+    Consideriamo la ricorrenza scritta a lezione: $a_n = 3 a_{n-1} + 3^{n-1}$ con $a_1 = 4$.
+    \item Omogenea: $a_n = 3 a_{n-1} \implies r = 3 \implies h_n = c \cdot 3^n$.
+    \item Particolare: poiché $3$ è radice dell'omogenea, proviamo $p(n) = A \cdot n \cdot 3^n$:
+    \[
+        A \cdot n \cdot 3^n = 3\big(A(n-1) \cdot 3^{n-1}\big) + 3^{n-1} \implies A \cdot n \cdot 3^n = A \cdot n \cdot 3^n - A \cdot 3^n + 3^{n-1}
+    \]
+    Da cui $A \cdot 3^n = 3^{n-1} \implies A = \frac{1}{3}$, quindi $p(n) = \frac{1}{3} n \cdot 3^n = n \cdot 3^{n-1}$.
+    \item Soluzione generale: $a_n = c \cdot 3^n + n \cdot 3^{n-1}$.
+    \item Condizione iniziale $a_1 = 4$: $3c + 3^0 = 4 \implies 3c + 1 = 4 \implies c = 1$.
+    \item Risultato: $a_n = 3^n + n \cdot 3^{n-1}$.
+\end{itemize}
+
+\section{Numeri Interi e Algoritmi}
+
+\subsection{Anelli e Divisibilità}
+
+\noindent \textbf{Definizione (Anello):} Un \emph{anello} è una tripla $(R, +, \cdot)$ dove $R$ è un insieme non vuoto e $+ : R \times R \to R$, $\cdot : R \times R \to R$ sono due funzioni (operazioni) tali che $\forall a, b, c \in R$ valgono le seguenti proprietà:
+\begin{enumerate}
+    \item[(i)] $(a + b) + c = a + (b + c)$ \quad (associatività di $+$)
+    \item[(ii)] $a + b = b + a$ \quad (commutatività di $+$)
+    \item[(iii)] $\exists! 0 \in R \text{ t.c. } a + 0 = 0 + a = a \quad \forall a \in R$ \quad (elemento neutro additivo)
+    \item[(iv)] $\forall a \in R, \; \exists b \in R : a + b = b + a = 0$ \quad (opposto, denotato con $b = -a$)
+    \item[(v)] $(a \cdot b) \cdot c = a \cdot (b \cdot c)$ \quad (associatività di $\cdot$)
+    \item[(vi)] $a \cdot b = b \cdot a$ \quad (commutatività di $\cdot$ -- \emph{anello commutativo})
+    \item[(vii)] $\exists! 1 \in R \text{ t.c. } a \cdot 1 = 1 \cdot a = a \quad \forall a \in R$ \quad (elemento neutro moltiplicativo -- \emph{anello unitario})
+    \item[(viii)] $a \cdot (b + c) = (a \cdot b) + (a \cdot c)$ e $(a + b) \cdot c = (a \cdot c) + (b \cdot c)$ \quad (proprietà distributiva)
+\end{enumerate}
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item $\mathbb{Z}, \mathbb{Q}, \mathbb{R}, \mathbb{C}$ (in $\mathbb{Q}, \mathbb{R}, \mathbb{C}$ ogni elemento non nullo ha anche l'inverso per il prodotto: sono \emph{campi}).
+    \item $M_n(\mathbb{R})$ (anello delle matrici, non commutativo).
+    \item Sia $X$ un insieme: $(\mathcal{P}(X), \triangle, \cap)$ è un anello commutativo con elemento neutro additivo $\emptyset$ ed elemento neutro moltiplicativo $X$.
+\end{enumerate}
+
+\noindent \textbf{Definizione (Divisibilità in $\mathbb{Z}$):} Siano $a, b \in \mathbb{Z}$. Si dice che $a$ \emph{divide} $b$ se $\exists c \in \mathbb{Z}$ tale che $b = a \cdot c$. Si scrive $a \mid b$ (se $a$ non divide $b$, si scrive $a \nmid b$).
+\begin{itemize}
+    \item \textbf{Esempi:} $5 \mid -30$ (infatti $-6 \cdot 5 = -30$); $6 \mid 0$ (infatti $6 \cdot 0 = 0$); $0 \nmid 4$ (non esiste alcun $x \in \mathbb{Z}$ t.c. $0 \cdot x = 4$); $0 \mid 0$.
+\end{itemize}
+
+\noindent \textbf{Definizione (Massimo Comun Divisore):} Siano $a, b \in \mathbb{Z}$ non entrambi nulli. Un elemento $d \in \mathbb{Z}$ si dice \emph{Massimo Comun Divisore} ($\mathrm{MCD}$) di $a$ e $b$ se:
+\begin{enumerate}
+    \item $d \mid a$ e $d \mid b$ ($d$ è divisore comune);
+    \item Se $d' \mid a$ e $d' \mid b$, allora $d' \mid d$.
+\end{enumerate}
+\noindent \textbf{Osservazioni:} Per convenzione prendiamo $\mathrm{MCD}(a, b) > 0$ (positivo). Ad esempio, i divisori comuni di $6$ e $10$ sono $\pm 1, \pm 2$, quindi $\mathrm{MCD}(6, 10) = 2$. Si scrive anche $(a, b) := \mathrm{MCD}(a, b)$.
+
+\noindent \textbf{Definizione (Minimo Comune Multiplo):} Siano $a, b \in \mathbb{Z}$. Un elemento $m \in \mathbb{Z}$ si dice \emph{Minimo Comune Multiplo} ($\mathrm{mcm}$) di $a$ e $b$ se:
+\begin{enumerate}
+    \item $a \mid m$ e $b \mid m$;
+    \item Se $a \mid m'$ e $b \mid m'$, allora $m \mid m'$.
+\end{enumerate}
+\noindent \textbf{Osservazioni:} Si prende $\mathrm{mcm}(a, b) \ge 0$ positivo. Vale la relazione:
+\[
+    \mathrm{mcm}(a, b) = \frac{|a \cdot b|}{\mathrm{MCD}(a, b)}, \qquad \text{dove } |a| = \begin{cases} a & \text{se } a \ge 0 \\ -a & \text{se } a < 0 \end{cases}
+\]
+
+\noindent \textbf{Teorema (Divisione in $\mathbb{Z}$):} Siano $a, b \in \mathbb{Z}$ con $b > 0$. Allora $\exists! q, r \in \mathbb{Z}$ tali che:
+\[
+    a = q \cdot b + r \qquad \text{con } 0 \le r < b
+\]
+\begin{itemize}
+    \item \textbf{Esempi:}
+    \begin{itemize}
+        \item $a = 47, \, b = 6 \implies 47 = 7 \cdot 6 + 5$ ($q = 7, \, r = 5$, con $0 \le 5 < 6$).
+        \item $a = -47, \, b = 6$: scrivere $-47 = (-7) \cdot 6 - 5$ non va bene perché $r = -5 < 0$. Bisogna scrivere $-47 = (-8) \cdot 6 + 1$ ($q = -8, \, r = 1$, con $0 \le 1 < 6$).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Algoritmo Euclideo e Identità di Bézout}
+
+Siano $a, b \in \mathbb{Z}$ con $a \ge b > 0$. Eseguiamo divisioni successive:
+\begin{align*}
+    a &= q_1 \cdot b + r_1 \qquad \text{con } 0 < r_1 < b \\
+    b &= q_2 \cdot r_1 + r_2 \qquad \text{con } 0 < r_2 < r_1 \\
+    r_1 &= q_3 \cdot r_2 + r_3 \qquad \text{con } 0 < r_3 < r_2 \\
+    &\;\;\vdots \\
+    r_{n-3} &= q_{n-1} \cdot r_{n-2} + r_{n-1} \qquad \text{con } 0 < r_{n-1} < r_{n-2} \\
+    r_{n-2} &= q_n \cdot r_{n-1} + r_n \qquad \text{con } 0 < r_n < r_{n-1} \\
+    r_{n-1} &= q_{n+1} \cdot r_n + 0
+\end{align*}
+L'ultimo resto non nullo $r_n$ è il $\mathrm{MCD}(a, b)$.
+
+\noindent \textbf{Teorema di correttezza dell'Algoritmo Euclideo:}
+\begin{enumerate}
+    \item L'algoritmo termina in un numero finito di passi ($\le b$).
+    \item $\mathrm{MCD}(a, b) = r_n$.
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione:}
+\begin{enumerate}
+    \item I resti formano una successione strettamente decrescente di numeri interi non negativi: $b > r_1 > r_2 > \dots > r_n \ge 0$, quindi in al più $b$ passi si raggiunge il resto $0$.
+    \item Mostriamo che $\mathrm{MCD}(a, b) = \mathrm{MCD}(b, r_1)$. Poiché $a = q_1 b + r_1$, si ha $r_1 = a - q_1 b$. Ogni divisore comune di $a$ e $b$ divide anche $r_1$, quindi $\mathrm{MCD}(a, b) \mid \mathrm{MCD}(b, r_1)$, da cui $\mathrm{MCD}(a, b) \le \mathrm{MCD}(b, r_1)$. Allo stesso modo, ogni divisore comune di $b$ e $r_1$ divide $a = q_1 b + r_1$, quindi $\mathrm{MCD}(b, r_1) \mid \mathrm{MCD}(a, b)$, da cui $\mathrm{MCD}(b, r_1) \le \mathrm{MCD}(a, b)$. Pertanto $\mathrm{MCD}(a, b) = \mathrm{MCD}(b, r_1)$.
+    Iterando il ragionamento ad ogni passo si ottiene:
+    \[
+        \mathrm{MCD}(a, b) = \mathrm{MCD}(b, r_1) = \mathrm{MCD}(r_1, r_2) = \dots = \mathrm{MCD}(r_{n-1}, r_n) = r_n
+    \]
+    poiché $r_n \mid r_{n-1}$. $\blacksquare$
+\end{enumerate}
+
+\noindent \textbf{Teorema di Lamé:} Siano $a, b \in \mathbb{Z}$ con $a \ge b > 0$. Allora l'Algoritmo Euclideo con input $(a, b)$ termina in al più $5 \cdot \log_{10} b$ passi.
+
+\noindent \textbf{Dimostrazione:} Sia $n + 1$ il numero di passi dell'Algoritmo Euclideo (quindi $n$ divisioni con resto non nullo). Poiché i quozienti $q_i \ge 1$ per $i = 1, \dots, n$ e $q_{n+1} \ge 2$ (dato che $r_{n-1} > r_n > 0$), ricorrendo alla successione di Fibonacci ($f_1 = 1, \, f_2 = 1, \, f_3 = 2, \dots$):
+\begin{align*}
+    r_n &\ge 1 = f_2 \\
+    r_{n-1} &= q_{n+1} r_n \ge 2 r_n \ge 2 f_2 = f_3 \\
+    r_{n-2} &= q_n r_{n-1} + r_n \ge r_{n-1} + r_n \ge f_3 + f_2 = f_4 \\
+    &\;\;\vdots \\
+    r_1 &\ge r_2 + r_3 \ge f_{n} + f_{n-1} = f_{n+1} \\
+    b &\ge r_1 + r_2 \ge f_{n+1} + f_n = f_{n+2}
+\end{align*}
+Si dimostra per induzione (esercizio) che $f_{n+2} > \left(\frac{1 + \sqrt{5}}{2}\right)^n$ per ogni $n \ge 1$. Dunque:
+\[
+    b > \left(\frac{1 + \sqrt{5}}{2}\right)^n \implies \log_{10} b > n \cdot \log_{10}\left(\frac{1 + \sqrt{5}}{2}\right) > \frac{n}{5} \implies n < 5 \cdot \log_{10} b
+\]
+poiché $\log_{10}\left(\frac{1 + \sqrt{5}}{2}\right) \approx 0.208 > \frac{1}{5}$. $\blacksquare$
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item $\mathrm{MCD}(6, 10)$: $10 = 1 \cdot 6 + 4$; $6 = 1 \cdot 4 + 2$; $4 = 2 \cdot 2 + 0 \implies \mathrm{MCD}(6, 10) = 2$.
+    \item $\mathrm{MCD}(145, 31)$: $145 = 4 \cdot 31 + 21$; $31 = 1 \cdot 21 + 10$; $21 = 2 \cdot 10 + 1$; $10 = 10 \cdot 1 + 0 \implies \mathrm{MCD}(145, 31) = 1$.
+\end{enumerate}
+
+\noindent \textbf{Teorema (Identità di Bézout):} $\forall a, b \in \mathbb{Z}$ non entrambi nulli, $\exists s, t \in \mathbb{Z}$ (detti \emph{coefficienti di Bézout}) tali che:
+\[
+    \mathrm{MCD}(a, b) = s \cdot a + t \cdot b
+\]
+
+\noindent \textbf{Dimostrazione:} Consideriamo l'insieme $S = \{s a + t b \mid s, t \in \mathbb{Z}, \; s a + t b > 0\}$. $S$ è un sottoinsieme non vuoto di $\mathbb{N}_{>0}$ (contiene $|a|$ se $a \neq 0$ o $|b|$ se $b \neq 0$). Per il Principio del Minimo esiste $d = \min(S) = s_0 a + t_0 b$.
+\begin{itemize}
+    \item Mostriamo che $d \mid a$: dividiamo $a$ per $d$, ottenendo $a = q d + r$ con $0 \le r < d$. Allora $r = a - q d = a - q(s_0 a + t_0 b) = (1 - q s_0)a + (-q t_0)b$. Se fosse $r > 0$, avremmo $r \in S$ con $r < d$, assurdo per la minimalità di $d$. Quindi $r = 0 \implies d \mid a$. Analogamente $d \mid b$.
+    \item Se $d' \mid a$ e $d' \mid b$, allora $a = d' \alpha$ e $b = d' \beta$ ($\alpha, \beta \in \mathbb{Z}$), dunque $d = s_0 d' \alpha + t_0 d' \beta = (s_0 \alpha + t_0 \beta)d' \implies d' \mid d$. Pertanto $d = \mathrm{MCD}(a, b) = s_0 a + t_0 b$. $\blacksquare$
+\end{itemize}
+
+\noindent \textbf{Algoritmo Euclideo Esteso (calcolo dei coefficienti di Bézout):} Durante l'esecuzione dell'Algoritmo Euclideo, definiamo:
+\[
+    \begin{cases}
+        r_{-1} = a, \quad s_{-1} = 1, \quad t_{-1} = 0 \\
+        r_0 = b, \quad s_0 = 0, \quad t_0 = 1
+    \end{cases}
+    \qquad \text{e per } i \ge 1: \quad
+    \begin{cases}
+        s_i = s_{i-2} - q_i \cdot s_{i-1} \\
+        t_i = t_{i-2} - q_i \cdot t_{i-1}
+    \end{cases}
+\]
+Si dimostra per induzione su $i$ che $r_i = s_i a + t_i b$ per ogni $i \ge -1$:
+\begin{itemize}
+    \item \emph{Base:} $s_{-1} a + t_{-1} b = 1 \cdot a + 0 \cdot b = a = r_{-1}$; $s_0 a + t_0 b = 0 \cdot a + 1 \cdot b = b = r_0$.
+    \item \emph{Passo induttivo:} $r_{i+1} = r_{i-1} - q_{i+1} r_i = (s_{i-1} a + t_{i-1} b) - q_{i+1}(s_i a + t_i b) = (s_{i-1} - q_{i+1} s_i)a + (t_{i-1} - q_{i+1} t_i)b = s_{i+1} a + t_{i+1} b$.
+\end{itemize}
+All'ultimo passo non nullo si ottiene $\mathrm{MCD}(a, b) = r_n = s_n a + t_n b$.
+
+\noindent \textbf{Esempio:} Calcolare $\mathrm{MCD}(145, 31)$ e i coefficienti di Bézout ($s_{-1} = 1, \, s_0 = 0, \, t_{-1} = 0, \, t_0 = 1$):
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Divisione} & \textbf{Calcolo di $s_i$} & \textbf{Calcolo di $t_i$} \\
+\midrule
+$145 = 4 \cdot 31 + 21$ ($q_1 = 4$) & $s_1 = 1 - 4 \cdot 0 = 1$ & $t_1 = 0 - 4 \cdot 1 = -4$ \\
+$31 = 1 \cdot 21 + 10$ ($q_2 = 1$) & $s_2 = 0 - 1 \cdot 1 = -1$ & $t_2 = 1 - 1 \cdot (-4) = 5$ \\
+$21 = 2 \cdot 10 + 1$ ($q_3 = 2$) & $s_3 = 1 - 2 \cdot (-1) = 3$ & $t_3 = -4 - 2 \cdot 5 = -14$ \\
+$10 = 10 \cdot 1 + 0$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+Verifica: $s_3 \cdot 145 + t_3 \cdot 31 = 3 \cdot 145 + (-14) \cdot 31 = 435 - 434 = 1 = \mathrm{MCD}(145, 31)$.
+
+\subsection{Numeri Primi e Teorema Fondamentale dell'Aritmetica}
+
+\noindent \textbf{Definizione (Numero primo):} Un intero $p \in \mathbb{Z}_{>1}$ si dice \emph{primo} quando se $p \mid a \cdot b$, allora $p \mid a$ oppure $p \mid b$ (equivalentemente, i suoi unici divisori positivi sono $1$ e $p$).
+
+\noindent \textbf{Teorema Fondamentale dell'Aritmetica:} $\forall n \in \mathbb{Z}_{>1}$, esistono unici (a meno dell'ordine) numeri primi distinti $p_1, \dots, p_k$ ed esponenti $h_1, \dots, h_k \in \mathbb{N}_{>0}$ tali che:
+\[
+    n = p_1^{h_1} \cdot p_2^{h_2} \cdots p_k^{h_k}
+\]
+\begin{itemize}
+    \item \textbf{Applicazione a $\mathrm{MCD}$ e $\mathrm{mcm}$:} Dati $a = p_1^{h_1} \cdots p_n^{h_n}$ e $b = p_1^{l_1} \cdots p_n^{l_n}$ (con $h_i, l_i \ge 0$):
+    \[
+        \mathrm{MCD}(a, b) = p_1^{\min(h_1, l_1)} \cdots p_n^{\min(h_n, l_n)}, \qquad \mathrm{mcm}(a, b) = p_1^{\max(h_1, l_1)} \cdots p_n^{\max(h_n, l_n)}
+    \]
+    \item \textbf{Nota:} La fattorizzazione di numeri interi grandi è computazionalmente molto difficile.
+\end{itemize}
+
+\noindent \textbf{Teorema (Euclide):} I numeri primi sono infiniti.
+
+\noindent \textbf{Dimostrazione (per assurdo):} Supponiamo che i numeri primi siano finiti, diciamo $p_1, p_2, \dots, p_n$. Consideriamo il numero $N = p_1 \cdot p_2 \cdots p_n + 1 > 1$. Per il Teorema Fondamentale dell'Aritmetica, $N$ ammette almeno un divisore primo $p$. Poiché $p_1, \dots, p_n$ sono tutti i primi, deve essere $p = p_i$ per qualche $i \in \{1, \dots, n\}$. Ma allora $p_i \mid N$ e $p_i \mid (p_1 \cdots p_n)$, da cui $p_i \mid (N - p_1 \cdots p_n) = 1$, assurdo. $\blacksquare$
+
+\noindent \textbf{Proposizione:} Sia $p \in \mathbb{N}$ un numero primo. Allora $\sqrt{p} \notin \mathbb{Q}$.
+
+\noindent \textbf{Dimostrazione (per assurdo):} Supponiamo che $\sqrt{p} \in \mathbb{Q}$, ossia $\exists a, b \in \mathbb{Z}$ ($b \neq 0$) tali che $\sqrt{p} = \frac{a}{b}$, da cui $a^2 = p \cdot b^2$. Per il Teorema Fondamentale dell'Aritmetica, nella fattorizzazione in primi di $a^2$ il primo $p$ compare un numero pari di volte ($2q$, eventualmente $0$), mentre in $p \cdot b^2$ il primo $p$ compare un numero dispari di volte ($2k + 1$). Poiché $2q \neq 2k + 1$, ciò contraddice l'unicità della fattorizzazione. $\blacksquare$
+
+\subsection{Equazioni Diofantee}
+
+\noindent \textbf{Definizione:} Un'\emph{equazione diofantea} (lineare in due incognite) è un'equazione della forma:
+\[
+    a x + b y = c \qquad \text{con } a, b, c \in \mathbb{Z}
+\]
+della quale cerchiamo soluzioni intere $(x, y) \in \mathbb{Z}^2$.
+\begin{itemize}
+    \item \textbf{Esempi:}
+    \begin{itemize}
+        \item $2x + 2y = 2$: $(1, 0)$ sì, $(0, 1)$ sì, $(\frac{1}{2}, \frac{1}{2})$ no (non è in $\mathbb{Z}^2$).
+        \item $2x + 3y = 5$: $(1, 1)$ è soluzione.
+        \item $2x + 4y = 5$: nessuna soluzione (il membro sinistro è sempre pari, $5$ è dispari).
+    \end{itemize}
+\end{itemize}
+
+\noindent \textbf{Teorema (Soluzioni delle equazioni diofantee):}
+\begin{enumerate}
+    \item \textbf{Esistenza:} L'equazione diofantea $a x + b y = c$ ($*$) ha almeno una soluzione $(x, y) \in \mathbb{Z}^2$ se e solo se $\mathrm{MCD}(a, b) \mid c$.
+    \item \textbf{Struttura delle soluzioni:} Supponiamo che $(\bar{x}, \bar{y}) \in \mathbb{Z}^2$ sia una soluzione particolare di $(*)$ e sia $d = \mathrm{MCD}(a, b)$. Allora tutte e sole le soluzioni di $(*)$ si ottengono come:
+    \[
+        \begin{cases}
+            x' = \bar{x} + \frac{b}{d} t \\
+            y' = \bar{y} - \frac{a}{d} t
+        \end{cases}
+        \qquad \text{al variare di } t \in \mathbb{Z}
+    \]
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione:}
+\begin{enumerate}
+    \item ($\Rightarrow$) Se $(\bar{x}, \bar{y}) \in \mathbb{Z}^2$ è soluzione di $(*)$, allora $a \bar{x} + b \bar{y} = c$. Visto che $d = \mathrm{MCD}(a, b)$ divide sia $a$ che $b$, allora $d \mid (a \bar{x} + b \bar{y}) = c$. \\
+    ($\Leftarrow$) Supponiamo $d = \mathrm{MCD}(a, b) \mid c$, ossia $c = h \cdot d$ per qualche $h \in \mathbb{Z}$. Per l'Identità di Bézout, $\exists s, t \in \mathbb{Z}$ t.c. $s a + t b = d$. Moltiplicando per $h$:
+    \[
+        c = h d = h(s a + t b) = a(h s) + b(h t)
+    \]
+    Quindi $(h s, h t) \in \mathbb{Z}^2$ è una soluzione di $(*)$.
+    \item Sia $(\bar{x}, \bar{y})$ una soluzione di $(*)$ e consideriamo l'equazione omogenea associata $a x + b y = 0$ ($**$).
+    \begin{itemize}
+        \item \emph{Claim 1:} Se $(x_0, y_0)$ è soluzione di $(**)$, allora $(\bar{x} + x_0, \bar{y} + y_0)$ è soluzione di $(*)$. Infatti: $a(\bar{x} + x_0) + b(\bar{y} + y_0) = (a\bar{x} + b\bar{y}) + (ax_0 + by_0) = c + 0 = c$.
+        \item \emph{Claim 2:} Se $(\bar{x}_1, \bar{y}_1)$ e $(\bar{x}_2, \bar{y}_2)$ sono soluzioni di $(*)$, allora la loro differenza $(\bar{x}_1 - \bar{x}_2, \bar{y}_1 - \bar{y}_2)$ è soluzione di $(**)$. Infatti: $a(\bar{x}_1 - \bar{x}_2) + b(\bar{y}_1 - \bar{y}_2) = (a\bar{x}_1 + b\bar{y}_1) - (a\bar{x}_2 + b\bar{y}_2) = c - c = 0$.
+    \end{itemize}
+    Dunque ogni soluzione $(x', y')$ di $(*)$ è della forma $(\bar{x} + x_0, \bar{y} + y_0)$ con $(x_0, y_0)$ soluzione di $(**)$. Dividendo $(**)$ per $d = \mathrm{MCD}(a, b)$, posto $a' = \frac{a}{d}$ e $b' = \frac{b}{d}$, si ha $\mathrm{MCD}(a', b') = 1$ e:
+    \[
+        a' x_0 + b' y_0 = 0 \iff a' x_0 = -b' y_0
+    \]
+    Poiché $\mathrm{MCD}(a', b') = 1$, deve essere $b' \mid x_0$, quindi $x_0 = b' t = \frac{b}{d} t$ per qualche $t \in \mathbb{Z}$. Sostituendo, $a' (b' t) = -b' y_0 \implies y_0 = -a' t = -\frac{a}{d} t$. $\blacksquare$
+\end{enumerate}
+
+\noindent \textbf{Esempio:} Determinare le soluzioni dell'equazione diofantea $35887 x - 2227 y = 34$ con $0 \le x \le 400$.
+\begin{itemize}
+    \item Calcoliamo $\mathrm{MCD}(35887, -2227)$ tramite l'Algoritmo Euclideo:
+    \begin{align*}
+        35887 &= (-16)(-2227) + 255 \\
+        -2227 &= (-9) \cdot 255 + 68 \\
+        255 &= 3 \cdot 68 + 51 \\
+        68 &= 1 \cdot 51 + 17 \\
+        51 &= 3 \cdot 17 + 0
+    \end{align*}
+    Quindi $d = 17$, e poiché $17 \mid 34$ ($34 = 2 \cdot 17$), l'equazione ammette soluzioni.
+    \item Tramite Bézout troviamo i coefficienti $s = 35$, $t = 564$: $35 \cdot 35887 + 564 \cdot (-2227) = 17$.
+    \item Moltiplicando per $2$: $\bar{x} = 35 \cdot 2 = 70$, $\bar{y} = 564 \cdot 2 = 1128$.
+    \item Tutte le soluzioni sono:
+    \[
+        x = \frac{-2227}{17} t + 70 = -131 t + 70, \qquad y = \frac{35887}{17} t + 1128 = 2111 t + 1128 \qquad (t \in \mathbb{Z})
+    \]
+    \item Imponendo $0 \le x \le 400$:
+    \[
+        0 \le -131 t + 70 \le 400 \iff -70 \le -131 t \le 330 \iff -\frac{330}{131} \le t \le \frac{70}{131}
+    \]
+    Essendo $-2.52 \le t \le 0.53$ e $t \in \mathbb{Z}$, si hanno le soluzioni per $t \in \{-2, -1, 0\}$.
+\end{itemize}
+
+\subsection{Rappresentazione di Interi in Base \texorpdfstring{$b$}{b}}
+
+\noindent \textbf{Proposizione:} Sia $b \in \mathbb{N}_{>1}$. Allora ogni $a \in \mathbb{N}$ può essere rappresentato in base $b$ in modo unico nella forma:
+\[
+    a = r_k b^k + r_{k-1} b^{k-1} + \dots + r_1 b + r_0
+\]
+con $k \ge 0$, $r_i \in \mathbb{N}$ e $0 \le r_i < b$ per ogni $i$ (e $r_k \neq 0$ se $a > 0$).
+
+\noindent \textbf{Dimostrazione (per induzione forte su $a \in \mathbb{N}$):}
+\begin{itemize}
+    \item Se $a = 0$: $k = 0, \, r_0 = 0 < b$.
+    \item Supponiamo vero per tutti i naturali $< a$ ($a > 0$). Dividiamo $a$ per $b$: $a = q \cdot b + r_0$ con $0 \le r_0 < b$. Poiché $b > 1$ e $a > 0$, si ha $q < a$. Per ipotesi induttiva, $q = r_k b^{k-1} + \dots + r_2 b + r_1$ con $0 \le r_i < b$. Sostituendo:
+    \[
+        a = (r_k b^{k-1} + \dots + r_1)b + r_0 = r_k b^k + r_{k-1} b^{k-1} + \dots + r_1 b + r_0
+    \]
+    L'unicità segue dall'unicità dei resti delle divisioni successive. $\blacksquare$
+\end{itemize}
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item \textbf{Scrivere $2476$ in base 2:}
+    \begin{align*}
+        2476 &= 2 \cdot 1238 + 0 & 1238 &= 2 \cdot 619 + 0 & 619 &= 2 \cdot 309 + 1 & 309 &= 2 \cdot 154 + 1 \\
+        154 &= 2 \cdot 77 + 0 & 77 &= 2 \cdot 38 + 1 & 38 &= 2 \cdot 19 + 0 & 19 &= 2 \cdot 9 + 1 \\
+        9 &= 2 \cdot 4 + 1 & 4 &= 2 \cdot 2 + 0 & 2 &= 2 \cdot 1 + 0 & 1 &= 2 \cdot 0 + 1
+    \end{align*}
+    Leggendo i resti dal basso verso l'alto: $2476 = (100110101100)_2$.
+    \item \textbf{Scrivere $2476$ in base 16:}
+    \[
+        2476 = 154 \cdot 16 + 12 \text{ (C)}, \qquad 154 = 9 \cdot 16 + 10 \text{ (A)}, \qquad 9 = 0 \cdot 16 + 9 \text{ (9)}
+    \]
+    Quindi $2476 = (9\mathrm{AC})_{16}$.
+\end{enumerate}
+
+\section{Congruenze e Aritmetica Modulare}
+
+\subsection{Relazioni di Equivalenza e Classi di Congruenza}
+
+\noindent \textbf{Definizione (Congruenza modulo $n$):} Sia $n \in \mathbb{N}_{>1}$. Si dice \emph{relazione di congruenza modulo $n$} la relazione su $\mathbb{Z}$ definita da:
+\[
+    a \equiv b \pmod{n} \iff n \mid (a - b) \qquad \forall a, b \in \mathbb{Z}
+\]
+\begin{itemize}
+    \item \textbf{Esempi:} $5 \equiv 10 \pmod{5}$ poiché $5 \mid (5 - 10) = -5$; $1 \not\equiv 2 \pmod{3}$ poiché $3 \nmid (1 - 2) = -1$.
+\end{itemize}
+
+\noindent \textbf{Proposizione:} Valgono le seguenti proprietà:
+\begin{enumerate}
+    \item \emph{Riflessiva:} $\forall a \in \mathbb{Z}$, $a \equiv a \pmod{n}$ (infatti $n \mid a - a = 0$).
+    \item \emph{Simmetrica:} Se $a \equiv b \pmod{n}$, allora $b \equiv a \pmod{n}$ (infatti se $n \mid a - b$, allora $n \mid b - a = -(a - b)$).
+    \item \emph{Transitiva:} Se $a \equiv b \pmod{n}$ e $b \equiv c \pmod{n}$, allora $a \equiv c \pmod{n}$ (infatti se $n \mid a - b$ e $n \mid b - c$, allora $n \mid (a - b) + (b - c) = a - c$).
+\end{enumerate}
+
+\noindent \textbf{Definizione (Relazione di equivalenza):} Una relazione $R \subseteq A \times A$ su un insieme $A$ si dice \emph{relazione di equivalenza} se è:
+\begin{enumerate}
+    \item Riflessiva: $a R a \quad \forall a \in A$;
+    \item Simmetrica: se $a R b$, allora $b R a$;
+    \item Transitiva: se $a R b$ e $b R c$, allora $a R c$.
+\end{enumerate}
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item La relazione di congruenza modulo $n$ su $\mathbb{Z}$ è una relazione di equivalenza.
+    \item La relazione identità $\mathrm{id}_A = \{(a, a) \mid a \in A\}$ è di equivalenza; la relazione totale $U = A \times A$ è di equivalenza.
+    \item La relazione di contenimento $\subseteq$ tra sottoinsiemi di $X$ \textbf{non} è di equivalenza: è riflessiva ($B \subseteq B$) e transitiva ($B \subseteq C, C \subseteq D \implies B \subseteq D$), ma non è simmetrica ($B \subseteq C \nRightarrow C \subseteq B$).
+    \item Su $A = \{a, b, c, d\}$, $R = \{(a, a), (b, b), (c, c), (d, d), (a, b), (b, a), (c, d), (d, c)\}$ è una relazione di equivalenza.
+\end{enumerate}
+
+\noindent \textbf{Definizione (Classe di equivalenza e Insieme quoziente):} Sia $R$ una relazione di equivalenza su $A$.
+\begin{itemize}
+    \item La \emph{classe di equivalenza} di $a \in A$ modulo $R$ è $[a]_R = \{x \in A \mid x R a\}$. (Nell'esempio 4 sopra: $[a]_R = [b]_R = \{a, b\}$, $[c]_R = [d]_R = \{c, d\}$).
+    \item L'\emph{insieme quoziente} di $A$ rispetto a $R$ è l'insieme di tutte le classi di equivalenza:
+    \[
+        A/R = \{[a]_R \mid a \in A\}
+    \]
+    (Nell'esempio 4 sopra: $A/R = \{[a]_R, [c]_R\}$).
+\end{itemize}
+
+\noindent \textbf{Lemma:} Sia $R$ una relazione di equivalenza su $A$. Allora $a R b \iff [a]_R = [b]_R$.
+
+\noindent \textbf{Dimostrazione:}
+\begin{itemize}
+    \item ($\Leftarrow$) Se $[a]_R = [b]_R$, per riflessività $a R a \implies a \in [a]_R = [b]_R \implies a R b$.
+    \item ($\Rightarrow$) Supponiamo $a R b$. Prendiamo $c \in [a]_R \implies c R a$. Per transitività da $c R a$ e $a R b$ segue $c R b \implies c \in [b]_R$, quindi $[a]_R \subseteq [b]_R$. Per simmetria $b R a$, quindi analogamente $[b]_R \subseteq [a]_R$, ossia $[a]_R = [b]_R$. $\blacksquare$
+\end{itemize}
+
+\noindent \textbf{Definizione (Partizione):} Una \emph{partizione} di un insieme $A$ è una collezione di sottoinsiemi non vuoti $\{A_\alpha\}_{\alpha \in I}$ ($A_\alpha \neq \emptyset$) tali che:
+\begin{enumerate}
+    \item $\bigcup_{\alpha \in I} A_\alpha = A$;
+    \item $A_\alpha \cap A_\beta = \emptyset$ per ogni $\alpha \neq \beta$.
+\end{enumerate}
+
+\noindent \textbf{Teorema (Corrispondenza tra relazioni di equivalenza e partizioni):}
+\begin{enumerate}
+    \item Sia $R$ una relazione di equivalenza su $A$. Allora le classi di equivalenza di $A$ modulo $R$ formano una partizione di $A$.
+    \item Viceversa, sia $\{A_\alpha\}_{\alpha \in I}$ una partizione di $A$. Allora esiste un'unica relazione di equivalenza $R$ su $A$ le cui classi di equivalenza siano esattamente gli insiemi $A_\alpha$, definita da:
+    \[
+        a R b \iff \exists \alpha \in I \text{ t.c. } a, b \in A_\alpha
+    \]
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione (punto 1):}
+\begin{enumerate}
+    \item Per riflessività $\forall a \in A, \; a \in [a]_R$, quindi $[a]_R \neq \emptyset$ e $\bigcup_{a \in A} [a]_R = A$.
+    \item Se $[a]_R \cap [b]_R \neq \emptyset$, allora $\exists c \in [a]_R \cap [b]_R \implies c R a$ e $c R b$. Per simmetria e transitività $a R b$, quindi per il lemma precedente $[a]_R = [b]_R$. $\blacksquare$
+\end{enumerate}
+
+\subsection{L'Anello \texorpdfstring{$\mathbb{Z}/n\mathbb{Z}$}{Z/nZ} e Proprietà delle Congruenze}
+
+Le classi di equivalenza della congruenza modulo $n$ sono dette \emph{classi di congruenza modulo $n$}. Ad esempio, per $n = 5$:
+\[
+    [3]_5 = \overline{3} = \{x \in \mathbb{Z} \mid x \equiv 3 \pmod{5}\} = \{5k + 3 \mid k \in \mathbb{Z}\} = \{\dots, -7, -2, 3, 8, 13, \dots\}
+\]
+
+\noindent \textbf{Proposizione:} Ogni intero $a \in \mathbb{Z}$ è congruente modulo $n$ al resto $r$ della divisione euclidea di $a$ per $n$:
+\[
+    a = q n + r \implies a - r = q n \implies n \mid (a - r) \implies a \equiv r \pmod{n}
+\]
+Di conseguenza vi sono esattamente $n$ classi di congruenza distinte:
+\[
+    \mathbb{Z}/n\mathbb{Z} = \{\overline{0}, \overline{1}, \dots, \overline{n-1}\}
+\]
+dove $\overline{k} = [k]_n = \{k + n z \mid z \in \mathbb{Z}\}$.
+
+\noindent \textbf{Proposizione (Compatibilità con somma e prodotto):} Se $a, b, c, d \in \mathbb{Z}$ con $a \equiv b \pmod{n}$ e $c \equiv d \pmod{n}$, allora:
+\[
+    a + c \equiv b + d \pmod{n} \qquad \text{e} \qquad a \cdot c \equiv b \cdot d \pmod{n}
+\]
+
+\noindent \textbf{Dimostrazione:} $a \equiv b \pmod{n} \iff a - b = h n$ ($h \in \mathbb{Z}$) e $c \equiv d \pmod{n} \iff c - d = k n$ ($k \in \mathbb{Z}$).
+\begin{itemize}
+    \item Somma: $(a + c) - (b + d) = (a - b) + (c - d) = (h + k)n \implies n \mid (a + c) - (b + d) \implies a + c \equiv b + d \pmod{n}$.
+    \item Prodotto: $a c - b d = a c - b c + b c - b d = (a - b)c + b(c - d) = (h c + b k)n \implies a c \equiv b d \pmod{n}$. $\blacksquare$
+\end{itemize}
+
+\noindent \textbf{Operazioni su $\mathbb{Z}/n\mathbb{Z}$:} Sono ben definite la somma e il prodotto:
+\[
+    \overline{a} + \overline{b} := \overline{a + b}, \qquad \overline{a} \cdot \overline{b} := \overline{a \cdot b}
+\]
+$(\mathbb{Z}/n\mathbb{Z}, +, \cdot)$ è un anello commutativo unitario con elemento neutro additivo $\overline{0}$ ed elemento neutro moltiplicativo $\overline{1}$.
+
+\noindent \textbf{Attenzione:} In $\mathbb{Z}/n\mathbb{Z}$ il prodotto può annullarsi anche se i fattori sono non nulli! Ad esempio in $\mathbb{Z}/4\mathbb{Z}$, $\overline{2} \cdot \overline{2} = \overline{4} = \overline{0}$, pur essendo $\overline{2} \neq \overline{0}$. Analogamente, in $\mathbb{Z}/10\mathbb{Z}$, $4 \cdot 5 \equiv 2 \cdot 5 \pmod{10}$ ma $4 \not\equiv 2 \pmod{10}$.
+
+\noindent \textbf{Proposizione (Proprietà cancellativa):} Se $a c \equiv b c \pmod{n}$, allora:
+\[
+    a \equiv b \pmod{\frac{n}{\mathrm{MCD}(c, n)}}
+\]
+
+\noindent \textbf{Dimostrazione:} Sia $d = \mathrm{MCD}(c, n)$. $a c \equiv b c \pmod{n} \iff n \mid c(a - b) \iff c(a - b) = k n$ per qualche $k \in \mathbb{Z}$. Dividendo entrambi i membri per $d$:
+\[
+    \frac{c}{d}(a - b) = k \cdot \frac{n}{d}
+\]
+Poiché $\mathrm{MCD}\left(\frac{c}{d}, \frac{n}{d}\right) = 1$, segue che $\frac{n}{d} \mid (a - b)$, ossia $a \equiv b \pmod{\frac{n}{d}}$. $\blacksquare$
+
+\noindent \textbf{Corollario:} Se $\mathrm{MCD}(c, n) = 1$, allora $a c \equiv b c \pmod{n} \iff a \equiv b \pmod{n}$.
+
+\subsection{Criteri di Divisibilità}
+
+Sia $n = a_m 10^m + a_{m-1} 10^{m-1} + \dots + a_1 10 + a_0$ la rappresentazione decimale di $n$.
+\begin{itemize}
+    \item \textbf{Criterio di divisibilità per $3$ (o per $9$):} Un numero intero $n$ è divisibile per $3$ (o per $9$) se e solo se la somma delle sue cifre è divisibile per $3$ (o per $9$).
+    \begin{itemize}
+        \item \emph{Dimostrazione:} $\forall k \ge 0$, $10^k - 1 = \underbrace{99\dots9}_{k \text{ volte}} = 9 \cdot \underbrace{11\dots1}_{k \text{ volte}} \implies 10^k \equiv 1 \pmod{9}$ (e quindi anche $\pmod{3}$). Pertanto:
+        \[
+            n = \sum_{k=0}^m a_k 10^k \equiv \sum_{k=0}^m a_k \cdot 1 = a_m + a_{m-1} + \dots + a_1 + a_0 \pmod{9}
+        \]
+        Dunque $9 \mid n \iff n \equiv 0 \pmod{9} \iff \sum_{k=0}^m a_k \equiv 0 \pmod{9}$. $\blacksquare$
+    \end{itemize}
+    \item \textbf{Criterio di divisibilità per $11$:} Un numero intero $n$ è divisibile per $11$ se e solo se la somma alternata delle sue cifre ($a_0 - a_1 + a_2 - \dots + (-1)^m a_m$) è divisibile per $11$.
+    \begin{itemize}
+        \item \emph{Dimostrazione:} Poiché $10 \equiv -1 \pmod{11}$, si ha $10^{2k} \equiv (-1)^{2k} \equiv 1 \pmod{11}$ e $10^{2k+1} \equiv (-1)^{2k+1} \equiv -1 \pmod{11}$. Quindi:
+        \[
+            n \equiv a_0 - a_1 + a_2 - \dots + (-1)^m a_m \pmod{11}
+        \]
+        (Esempio: $121 \to 1 - 2 + 1 = 0$, e $11 \mid 0 \implies 11 \mid 121$). $\blacksquare$
+    \end{itemize}
+    \item \textbf{La prova del 9:} Per controllare un prodotto (es. $1234 \cdot 567 = 698678$), riduciamo modulo $9$:
+    \begin{itemize}
+        \item $1 + 2 + 3 + 4 = 10 \to 1 + 0 = 1$; $5 + 6 + 7 = 18 \to 1 + 8 = 9 \equiv 0 \pmod{9} \implies 1 \cdot 9 = 9$.
+        \item $6 + 9 + 8 + 6 + 7 + 8 = 44 \to 4 + 4 = 8 \neq 9$.
+        \item Non coincidendo, il risultato \textbf{non è sicuramente corretto}. (Attenzione: se coincidessero, es. $698679 \to 45 \to 9$, potrebbe comunque essere un falso positivo perché la prova del 9 non garantisce la correttezza, ma rileva solo alcuni errori).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Congruenze Lineari e Teorema Cinese dei Resti}
+
+\noindent \textbf{Definizione (Congruenza lineare):} Un'equazione nella forma $a x \equiv b \pmod{n}$ (con $a, b \in \mathbb{Z}$, $n \in \mathbb{N}_{>1}$) si dice \emph{congruenza lineare}.
+
+\noindent \textbf{Teorema (Soluzioni di congruenze lineari):} Sia $a x \equiv b \pmod{n}$ ($*$) una congruenza lineare e sia $d = \mathrm{MCD}(a, n)$.
+\begin{enumerate}
+    \item \textbf{Esistenza:} $(*)$ ammette soluzioni se e solo se $d = \mathrm{MCD}(a, n) \mid b$.
+    \item \textbf{Molteplicità delle soluzioni:} Se $x_0$ è una soluzione particolare di $(*)$, allora tutte e sole le soluzioni sono della forma $x_0 + k \frac{n}{d}$ con $k \in \mathbb{Z}$. In particolare, i numeri:
+    \[
+        x_0, \quad x_0 + \frac{n}{d}, \quad x_0 + 2\frac{n}{d}, \quad \dots, \quad x_0 + (d - 1)\frac{n}{d}
+    \]
+    sono a due a due non congruenti modulo $n$ ed ogni soluzione è congruente modulo $n$ ad una di queste. Quindi $(*)$ ammette esattamente $d = \mathrm{MCD}(a, n)$ soluzioni distinte modulo $n$.
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione:}
+\begin{enumerate}
+    \item $x_0$ è soluzione di $(*) \iff n \mid (a x_0 - b) \iff \exists y \in \mathbb{Z} \text{ t.c. } a x_0 + n y = b$. Essendo un'equazione diofantea, ammette soluzioni se e solo se $\mathrm{MCD}(a, n) \mid b$.
+    \item Se $x_0$ è soluzione, allora per ogni $k \in \mathbb{Z}$:
+    \[
+        a\left(x_0 + \frac{n}{d}k\right) = a x_0 + \frac{a}{d} n k \equiv a x_0 \equiv b \pmod{n}
+    \]
+    Viceversa, se $x_0$ e $x_0'$ sono due soluzioni di $(*)$, allora $a x_0 = b + k n$ e $a x_0' = b + l n$, da cui:
+    \[
+        a(x_0 - x_0') = (k - l)n \implies \frac{a}{d}(x_0 - x_0') = (k - l)\frac{n}{d}
+    \]
+    Poiché $\mathrm{MCD}\left(\frac{a}{d}, \frac{n}{d}\right) = 1$, si ha $\frac{n}{d} \mid (x_0 - x_0')$, quindi $\exists t \in \mathbb{Z}$ t.c. $x_0 = x_0' + t \frac{n}{d}$.
+    Infine, supponiamo per assurdo che $x_0 + k \frac{n}{d} \equiv x_0 + l \frac{n}{d} \pmod{n}$ con $0 \le k < l \le d - 1$. Allora $n \mid (l - k)\frac{n}{d}$, impossibile perché $0 < l - k < d \implies 0 < (l - k)\frac{n}{d} < n$. $\blacksquare$
+\end{enumerate}
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item $6x \equiv 15 \pmod{4}$: $\mathrm{MCD}(6, 4) = 2 \nmid 15 \implies$ non ammette soluzioni.
+    \item $24x \equiv 21 \pmod{9} \iff 6x \equiv 3 \pmod{9}$: $\mathrm{MCD}(6, 9) = 3 \mid 3 \implies$ ammette $3$ soluzioni modulo $9$. Una soluzione particolare è $x_0 = 2$ (infatti $6 \cdot 2 = 12 \equiv 3 \pmod{9}$). Le soluzioni modulo $9$ sono $x_0 = 2$, $2 + \frac{9}{3} = 5$, $2 + 2\cdot\frac{9}{3} = 8$.
+    \item $3x \equiv 1 \pmod{5}$: $\mathrm{MCD}(3, 5) = 1 \mid 1 \implies x_0 = 2$ è l'unica soluzione modulo $5$; tutte le soluzioni intere sono $2 + 5k$ ($k \in \mathbb{Z}$).
+\end{enumerate}
+
+\noindent \textbf{Teorema (Teorema Cinese dei Resti -- Teorema di Sunzi):} Siano $n_1, n_2, \dots, n_s$ interi positivi a due a due coprimi, ovvero $\mathrm{MCD}(n_i, n_j) = 1$ per ogni $i \neq j$. Allora il sistema di congruenze:
+\[
+    \begin{cases}
+        x \equiv r_1 \pmod{n_1} \\
+        x \equiv r_2 \pmod{n_2} \\
+        \;\;\vdots \\
+        x \equiv r_s \pmod{n_s}
+    \end{cases}
+\]
+ammette un'unica soluzione modulo $N = n_1 \cdot n_2 \cdots n_s$.
+
+\noindent \textbf{Dimostrazione:} Poniamo $N = n_1 \cdot n_2 \cdots n_s$ e, per ogni $k \in \{1, \dots, s\}$, $N_k = \frac{N}{n_k}$. Poiché $n_k$ è coprimo con tutti gli altri $n_i$, si ha $\mathrm{MCD}(N_k, n_k) = 1$. Pertanto, per ogni $k$, la congruenza lineare:
+\[
+    N_k x \equiv r_k \pmod{n_k}
+\]
+ammette un'unica soluzione $\bar{x}_k$ modulo $n_k$. Definiamo:
+\[
+    \bar{x} = N_1 \bar{x}_1 + N_2 \bar{x}_2 + \dots + N_s \bar{x}_s
+\]
+Osserviamo che $N_i \equiv 0 \pmod{n_k}$ per ogni $i \neq k$ (dato che $n_k \mid N_i$). Quindi per ogni $k$:
+\[
+    \bar{x} \equiv N_1 \bar{x}_1 + \dots + N_k \bar{x}_k + \dots + N_s \bar{x}_s \equiv N_k \bar{x}_k \equiv r_k \pmod{n_k}
+\]
+Dunque $\bar{x}$ è soluzione del sistema. \\
+\emph{Unicità:} Sia $\bar{y}$ un'altra soluzione del sistema. Allora $\bar{x} \equiv r_k \equiv \bar{y} \pmod{n_k}$, cioè $n_k \mid (\bar{x} - \bar{y})$ per ogni $k = 1, \dots, s$. Poiché gli $n_k$ sono a due a due coprimi, anche il loro prodotto $N = n_1 \cdots n_s$ divide $\bar{x} - \bar{y}$, ossia $\bar{x} \equiv \bar{y} \pmod{n_1 \cdots n_s}$. $\blacksquare$
+
+\noindent \textbf{Esempio 1:} Trovare le soluzioni nell'intervallo $[50, 100]$ del sistema:
+\[
+    \begin{cases}
+        x \equiv 3 \pmod{4} \\
+        2x \equiv 1 \pmod{3} \\
+        x \equiv 4 \pmod{5}
+    \end{cases}
+\]
+\begin{itemize}
+    \item Semplifichiamo la seconda congruenza: poiché $\mathrm{MCD}(2, 3) = 1$, moltiplicando per $2$ si ha $4x \equiv 2 \pmod{3} \iff x \equiv 2 \pmod{3}$.
+    \item Poniamo $N = 4 \cdot 3 \cdot 5 = 60$, $N_1 = \frac{60}{4} = 15$, $N_2 = \frac{60}{3} = 20$, $N_3 = \frac{60}{5} = 12$.
+    \item Risolviamo le tre congruenze ausiliarie:
+    \begin{enumerate}
+        \item $15 x \equiv 3 \pmod{4} \iff 3x \equiv 3 \pmod{4} \iff x \equiv 1 \pmod{4} \implies \bar{x}_1 = 1$.
+        \item $20 x \equiv 2 \pmod{3} \iff 2x \equiv 2 \pmod{3} \iff x \equiv 1 \pmod{3} \implies \bar{x}_2 = 1$.
+        \item $12 x \equiv 4 \pmod{5} \iff 2x \equiv 4 \pmod{5} \iff x \equiv 2 \pmod{5} \implies \bar{x}_3 = 2$.
+    \end{enumerate}
+    \item Calcoliamo $\bar{x} = N_1 \bar{x}_1 + N_2 \bar{x}_2 + N_3 \bar{x}_3 = 15 \cdot 1 + 20 \cdot 1 + 12 \cdot 2 = 15 + 20 + 24 = 59$.
+    \item Tutte le soluzioni sono $59 \pmod{60}$, cioè $59 + 60k$ ($k \in \mathbb{Z}$). Nell'intervallo $[50, 100]$ l'unica soluzione è $59$.
+\end{itemize}
+
+\noindent \textbf{Esempio 2 (Problema applicativo):} Supponiamo di voler contare un esercito di persone ($\le 4000$) contando i resti dopo essersi allineate in fila per $5, 7, 11, 12$. Il sistema:
+\[
+    \begin{cases}
+        x \equiv r_1 \pmod{5} \\
+        x \equiv r_2 \pmod{7} \\
+        x \equiv r_3 \pmod{11} \\
+        x \equiv r_4 \pmod{12}
+    \end{cases}
+\]
+ha un'unica soluzione modulo $N = 5 \cdot 7 \cdot 11 \cdot 12 = 4620$, quindi determina univocamente il numero dei soldati.
+
+\subsection{Divisori di Zero, Elementi Invertibili e Funzione di Eulero}
+
+\noindent \textbf{Definizione (Divisore di zero ed elemento invertibile):} Sia $(A, +, \cdot)$ un anello commutativo unitario.
+\begin{itemize}
+    \item Un elemento $a \in A$ ($a \neq 0$) si dice \emph{divisore di zero} se $\exists b \in A$ ($b \neq 0$) tale che $a \cdot b = 0$. (In $\mathbb{Z}$ non ci sono divisori di zero; in $\mathbb{Z}/4\mathbb{Z}$, $[2]_4$ è un divisore di zero perché $[2]_4 \cdot [2]_4 = [0]_4$).
+    \item Un elemento $a \in A$ si dice \emph{invertibile} se $\exists b \in A$ tale che $a \cdot b = 1$. (In $\mathbb{Z}$ gli unici invertibili sono $1$ e $-1$; in $\mathbb{Z}/3\mathbb{Z}$, $[2]_3$ è invertibile perché $[2]_3 \cdot [2]_3 = [4]_3 = [1]_3$).
+\end{itemize}
+
+\noindent \textbf{Lemma:} $\overline{a} \in \mathbb{Z}/n\mathbb{Z}$ è invertibile se e solo se $\mathrm{MCD}(a, n) = 1$.
+
+\noindent \textbf{Dimostrazione:} $\overline{a}$ è invertibile $\iff \exists \overline{b} \in \mathbb{Z}/n\mathbb{Z} \text{ t.c. } \overline{a} \cdot \overline{b} = \overline{1} \iff a b \equiv 1 \pmod{n} \iff \exists t \in \mathbb{Z} \text{ t.c. } a b + t n = 1 \iff \mathrm{MCD}(a, n) = 1$ (per l'Identità di Bézout). $\blacksquare$
+
+\noindent \textbf{Definizione (Funzione $\varphi$ di Eulero):} Dato $n \in \mathbb{N}_{>0}$, definiamo la \emph{funzione di Eulero} $\varphi : \mathbb{N}_{>0} \to \mathbb{N}$ come il numero di elementi invertibili in $\mathbb{Z}/n\mathbb{Z}$, ovvero il numero di interi positivi $\le n$ coprimi con $n$:
+\[
+    \varphi(n) = \left|\left\{\overline{a} \in \mathbb{Z}/n\mathbb{Z} \;\middle|\; \overline{a} \text{ è invertibile}\right\}\right| = \left|\left\{a \in \mathbb{Z} \;\middle|\; 1 \le a \le n, \; \mathrm{MCD}(a, n) = 1\right\}\right|
+\]
+\begin{itemize}
+    \item \textbf{Esempi:} $\varphi(1) = 1$, $\varphi(2) = 1$, $\varphi(3) = 2$, $\varphi(4) = 2$.
+    \item \textbf{Nota:} $\varphi$ non è completamente moltiplicativa: $\varphi(4) = 2 \neq 1 = \varphi(2) \cdot \varphi(2)$.
+\end{itemize}
+
+\noindent \textbf{Lemma:} Se $p$ è un numero primo e $h \ge 1$, allora:
+\[
+    \varphi(p^h) = p^h - p^{h-1}
+\]
+
+\noindent \textbf{Dimostrazione:} Contiamo i numeri in $\{1, 2, \dots, p^h\}$ che \emph{non} sono coprimi con $p^h$. Poiché $p$ è primo, $\mathrm{MCD}(x, p^h) \neq 1 \iff p \mid x$. I multipli di $p$ in $\{1, \dots, p^h\}$ sono $x = p \cdot i$ con $1 \le i \le p^{h-1}$, che sono esattamente $p^{h-1}$. Sottraendoli dal totale si ottiene $\varphi(p^h) = p^h - p^{h-1}$. $\blacksquare$
+
+\noindent \textbf{Teorema (Teorema Cinese dei Resti -- 2\textsuperscript{a} versione):} Sia $n = p_1^{h_1} \cdot p_2^{h_2} \cdots p_s^{h_s}$ con $p_i$ primi distinti ($h_i \ge 1$). Allora la funzione:
+\[
+    f : \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/p_1^{h_1}\mathbb{Z} \times \dots \times \mathbb{Z}/p_s^{h_s}\mathbb{Z}, \qquad [a]_n \mapsto \big([a]_{p_1^{h_1}}, \dots, [a]_{p_s^{h_s}}\big)
+\]
+è una biiezione. Inoltre $[a]_n$ è invertibile in $\mathbb{Z}/n\mathbb{Z}$ se e solo se $[a]_{p_i^{h_i}}$ è invertibile in $\mathbb{Z}/p_i^{h_i}\mathbb{Z}$ per ogni $i = 1, \dots, s$.
+
+\noindent \textbf{Dimostrazione:} Data una $s$-upla $([a_1]_{p_1^{h_1}}, \dots, [a_s]_{p_s^{h_s}})$, il sistema $x \equiv a_i \pmod{p_i^{h_i}}$ ($i = 1, \dots, s$) ha moduli a due a due coprimi, quindi per il Teorema Cinese dei Resti esiste un'unica classe $[x]_n \in \mathbb{Z}/n\mathbb{Z}$ soluzione del sistema. Inoltre $\mathrm{MCD}(a, n) = 1 \iff \mathrm{MCD}(a, p_i^{h_i}) = 1$ per ogni $i = 1, \dots, s$. $\blacksquare$
+
+\noindent \textbf{Corollario (Formula per $\varphi(n)$):} Se $n = p_1^{h_1} \cdot p_2^{h_2} \cdots p_s^{h_s}$ (con $p_i$ primi distinti), allora:
+\[
+    \varphi(n) = \varphi(p_1^{h_1}) \cdot \varphi(p_2^{h_2}) \cdots \varphi(p_s^{h_s}) = (p_1^{h_1} - p_1^{h_1 - 1}) \cdots (p_s^{h_s} - p_s^{h_s - 1})
+\]
+\begin{itemize}
+    \item \textbf{Esempio 1:} $n = 6 = 2 \cdot 3 \implies \varphi(6) = \varphi(2) \cdot \varphi(3) = 1 \cdot 2 = 2$. In $\mathbb{Z}/6\mathbb{Z}$, gli invertibili sono $\overline{1} \mapsto (\overline{1}, \overline{1})$ e $\overline{5} \mapsto (\overline{1}, \overline{2})$.
+    \item \textbf{Esempio 2:} $72 = 2^3 \cdot 3^2 \implies \varphi(72) = \varphi(2^3) \cdot \varphi(3^2) = (2^3 - 2^2)(3^2 - 3) = 4 \cdot 6 = 24$ elementi invertibili.
+\end{itemize}
+
+\subsection{Teorema di Eulero-Fermat e Fast Powering Algorithm}
+
+\noindent \textbf{Teorema di Eulero-Fermat:} Siano $a \in \mathbb{Z}$ e $n \in \mathbb{N}_{>1}$ tali che $\mathrm{MCD}(a, n) = 1$. Allora:
+\[
+    a^{\varphi(n)} \equiv 1 \pmod{n}
+\]
+\emph{(Esempio: $5^{24} \equiv 1 \pmod{72}$, vero perché $\mathrm{MCD}(5, 72) = 1$ e $\varphi(72) = 24$).}
+
+\noindent \textbf{Dimostrazione:} Consideriamo l'insieme $R = \{[x_1]_n, \dots, [x_{\varphi(n)}]_n\}$ degli elementi invertibili di $\mathbb{Z}/n\mathbb{Z}$ (dove $1 \le x_i \le n$, $\mathrm{MCD}(x_i, n) = 1$, e $x_i \not\equiv x_j \pmod{n}$ per $i \neq j$). Prendiamo $a \in \mathbb{Z}$ con $\mathrm{MCD}(a, n) = 1$ e definiamo:
+\[
+    R' = \{[a x_1]_n, \dots, [a x_{\varphi(n)}]_n\}
+\]
+Ogni $[a x_i]_n$ è invertibile perché $\mathrm{MCD}(a x_i, n) = 1$, quindi $R' \subseteq R$. Inoltre, se $[a x_i]_n = [a x_j]_n$, allora $a x_i \equiv a x_j \pmod{n}$; poiché $\mathrm{MCD}(a, n) = 1$, per la proprietà cancellativa $x_i \equiv x_j \pmod{n} \implies i = j$. Dunque $|R'| = \varphi(n) = |R|$, da cui $R' = R$.
+Moltiplicando tutti gli elementi di $R'$ e di $R$ otteniamo la stessa classe modulo $n$:
+\[
+    (a x_1)(a x_2) \cdots (a x_{\varphi(n)}) \equiv x_1 \cdot x_2 \cdots x_{\varphi(n)} \pmod{n} \implies a^{\varphi(n)} \cdot (x_1 x_2 \cdots x_{\varphi(n)}) \equiv x_1 x_2 \cdots x_{\varphi(n)} \pmod{n}
+\]
+Poiché $\mathrm{MCD}(x_1 x_2 \cdots x_{\varphi(n)}, n) = 1$, possiamo cancellare il prodotto e ottenere $a^{\varphi(n)} \equiv 1 \pmod{n}$. $\blacksquare$
+
+\noindent \textbf{Corollario (Piccolo Teorema di Fermat):} Se $p$ è primo e $p \nmid a$ (cioè $\mathrm{MCD}(a, p) = 1$), allora:
+\[
+    a^{p-1} \equiv 1 \pmod{p}
+\]
+(Segue subito dal Teorema di Eulero-Fermat poiché $\varphi(p) = p - 1$).
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item \textbf{Determinare il resto della divisione di $4526^{236}$ per $7$:}
+    \begin{itemize}
+        \item $4526 = 7 \cdot 646 + 4 \implies 4526 \equiv 4 \pmod{7}$, quindi $4526^{236} \equiv 4^{236} \pmod{7}$.
+        \item Poiché $\mathrm{MCD}(4, 7) = 1$, per il Piccolo Teorema di Fermat $4^6 \equiv 1 \pmod{7}$.
+        \item Dividiamo l'esponente per $6$: $236 = 6 \cdot 39 + 2$.
+        \item $4^{236} = 4^{6 \cdot 39 + 2} = (4^6)^{39} \cdot 4^2 \equiv 1^{39} \cdot 16 \equiv 2 \pmod{7}$. Il resto è $2$.
+    \end{itemize}
+    \item \textbf{Calcolare le ultime 2 cifre di $237^{242}$ (ossia $237^{242} \pmod{100}$):}
+    \begin{itemize}
+        \item $237 \equiv 37 \pmod{100}$, e $\mathrm{MCD}(37, 100) = 1$.
+        \item $\varphi(100) = \varphi(2^2 \cdot 5^2) = (4 - 2)(25 - 5) = 2 \cdot 20 = 40 \implies 37^{40} \equiv 1 \pmod{100}$.
+        \item $242 = 40 \cdot 6 + 2 \implies 37^{242} = (37^{40})^6 \cdot 37^2 \equiv 1^6 \cdot 1369 \equiv 69 \pmod{100}$. Le ultime due cifre sono $69$.
+    \end{itemize}
+\end{enumerate}
+
+\noindent \textbf{Calcolo rapido di potenze modulo $n$ (Fast Powering Algorithm -- FPA):}
+Per calcolare $a^m \pmod{n}$:
+\begin{enumerate}
+    \item Si scrive l'esponente $m$ in base $2$: $m = [b_r b_{r-1} \dots b_1 b_0]_2$.
+    \item Si calcolano mediante quadrati successivi modulo $n$ le potenze $a, a^2, a^{2^2}, \dots, a^{2^r} \pmod{n}$.
+    \item Si moltiplicano tra loro (riducendo via via modulo $n$) solo le potenze $a^{2^i}$ corrispondenti ai bit $b_i = 1$.
+\end{enumerate}
+\noindent \textbf{Osservazione:} Il metodo ingenuo richiede $m - 1$ moltiplicazioni, mentre il FPA richiede al più $2 \log_2 m$ moltiplicazioni (esponenzialmente più veloce).
+
+\noindent \textbf{Esempio:} Calcolare $102^{11} \pmod{247}$ (nota: $247 = 19 \cdot 13$).
+\begin{itemize}
+    \item Scriviamo $11$ in base $2$: $11 = 2 \cdot 5 + 1$, $5 = 2 \cdot 2 + 1$, $2 = 2 \cdot 1 + 0$, $1 = 2 \cdot 0 + 1 \implies 11 = [1011]_2 = 1 \cdot 2^3 + 0 \cdot 2^2 + 1 \cdot 2^1 + 1 \cdot 2^0$.
+    \item Calcoliamo i quadrati successivi modulo $247$:
+    \begin{align*}
+        102^1 &\equiv 102 \pmod{247} \\
+        102^2 &= 10404 \equiv 30 \pmod{247} \\
+        102^{2^2} &\equiv 30^2 = 900 \equiv 159 \pmod{247} \\
+        102^{2^3} &\equiv 159^2 = 25281 \equiv 87 \pmod{247}
+    \end{align*}
+    \item Moltiplichiamo i termini rilevanti:
+    \[
+        102^{11} = 102^{2^3} \cdot 102^{2^1} \cdot 102^{2^0} \equiv 87 \cdot 30 \cdot 102 \equiv 201 \pmod{247}
+    \]
+\end{itemize}
+
+\section{Crittografia e Sistema RSA}
+
+\noindent \textbf{Scenario:} Alice ($A$) vuole inviare un messaggio a Bob ($B$), mentre Eva ($E$) può intercettare il canale di comunicazione.
+
+\subsection{Crittografia Simmetrica}
+
+C'è una \emph{chiave segreta condivisa} tra Alice e Bob (stessa chiave usata per cifrare e per decifrare):
+\begin{enumerate}
+    \item \textbf{Cifrario di Cesare:} Si sceglie un $k \in [0, 25]$ e si shifta di $k$ posizioni nell'alfabeto ogni lettera del messaggio.
+    \begin{itemize}
+        \item \emph{Esempio ($k = 2$):} \texttt{"ATTACK"} $\to$ $A+2=C$, $T+2=V$, $T+2=V$, $A+2=C$, $C+2=E$, $K+2=M$ $\to$ \texttt{"CVVCEM"}.
+    \end{itemize}
+    \item \textbf{Cifrario a permutazione (monoalfabetico):} La chiave è una permutazione $f : \{1, \dots, 26\} \to \{1, \dots, 26\}$.
+    \begin{itemize}
+        \item \emph{Esempio:} \texttt{"CIAO"} $\to$ $f(3)=9$ (I), $f(9)=10$ (J), $f(1)=3$ (C), $f(15)=6$ (F) $\to$ \texttt{"IJCF"}.
+    \end{itemize}
+\end{enumerate}
+\noindent \textbf{Limite:} Questi cifrari sono vulnerabili ad attacchi di tipo statistico (analisi delle frequenze).
+
+\subsection{Crittografia Asimmetrica: Sistema RSA}
+
+Ogni utente ha una \emph{chiave pubblica} (visibile a tutti, es. una banca) e una \emph{chiave privata} (segreta). Senza perdita di generalità, supponiamo che il messaggio $M$ che Alice deve inviare a Bob sia un intero positivo $M$ con $0 \le M < n$ e $\mathrm{MCD}(M, n) = 1$.
+
+\begin{enumerate}
+    \item \textbf{Preparazione del sistema (Setup da parte di Bob):}
+    \begin{itemize}
+        \item Bob sceglie 2 numeri primi grandi distinti $p$ e $q$, e pone $n = p \cdot q$ (quindi $\varphi(n) = (p - 1)(q - 1)$).
+        \item Bob sceglie 2 interi $e, d$ tali che:
+        \begin{enumerate}
+            \item[(i)] $1 \le d, e < \varphi(n)$ con $\mathrm{MCD}(e, \varphi(n)) = 1$;
+            \item[(ii)] $e \cdot d \equiv 1 \pmod{\varphi(n)}$ (calcolando $d$ come inverso di $e$ modulo $\varphi(n)$ tramite Algoritmo Euclideo Esteso).
+        \end{enumerate}
+        \item Bob pubblica la coppia $(n, e)$ (\emph{chiave pubblica}) e mantiene segreti $p, q, \varphi(n)$ e $d$ (\emph{chiave privata}).
+    \end{itemize}
+    \item \textbf{Cifratura (Alice invia $M$ a Bob):}
+    \begin{itemize}
+        \item Alice calcola $C \equiv M^e \pmod{n}$ (tramite FPA) e invia il messaggio cifrato $C$ a Bob.
+    \end{itemize}
+    \item \textbf{Decifratura (Bob riceve $C$):}
+    \begin{itemize}
+        \item Bob usa la sua chiave privata $d$ per calcolare $C^d \pmod{n}$:
+        \[
+            C^d \equiv (M^e)^d = M^{ed} \equiv M^{k \cdot \varphi(n) + 1} = (M^{\varphi(n)})^k \cdot M^1 \equiv 1^k \cdot M \equiv M \pmod{n}
+        \]
+        per il Teorema di Eulero-Fermat (essendo $e d = k \cdot \varphi(n) + 1$ per qualche $k \in \mathbb{Z}$).
+    \end{itemize}
+\end{enumerate}
+
+\noindent \textbf{Osservazioni sulla sicurezza ed efficienza di RSA:}
+\begin{itemize}
+    \item \textbf{Osservazione 1 (Sicurezza):} Se fattorizzare un intero grande $n = p \cdot q$ è computazionalmente difficile, allora anche calcolare $\varphi(n)$ lo è altrettanto.
+    \begin{itemize}
+        \item \emph{Lemma:} Conoscendo $n = p \cdot q$ e $\varphi(n)$, si possono calcolare velocemente $p$ e $q$.
+        \item \emph{Dimostrazione:} Scriviamo $b = n - \varphi(n) + 1 = p q - (p - 1)(q - 1) + 1 = p q - (p q - p - q + 1) + 1 = p + q$. Consideriamo l'equazione di secondo grado $t^2 - b t + n = 0$: le sue radici sono:
+        \[
+            t = \frac{b \pm \sqrt{b^2 - 4n}}{2} = \frac{p + q \pm \sqrt{(p + q)^2 - 4pq}}{2} = \frac{p + q \pm \sqrt{(p - q)^2}}{2} = \frac{p + q \pm (p - q)}{2}
+        \]
+        che forniscono esattamente $p$ e $q$. Sapendo calcolare radici quadrate velocemente, conoscere $\varphi(n)$ equivale a fattorizzare $n$. $\blacksquare$
+    \end{itemize}
+    \item \textbf{Osservazione 2 (Generazione dei primi):} Fattorizzare è difficile, ma \emph{decidere} se un numero è primo è facile (algoritmi polinomiali/probabilistici). Per scegliere $p$ e $q$ si genera randomicamente un intero dispari $m$ e si controlla se è primo; se non lo è, si ripete con $m + 2$. Per il Teorema dei Numeri Primi, la densità dei primi intorno a $k$ è circa $\frac{1}{\ln k}$, quindi bastano circa $\ln(n)$ tentativi per trovare un primo con alta probabilità.
+    \item \textbf{Osservazione 3 (Calcolo delle potenze):} Il calcolo di $M^e \pmod{n}$ e $C^d \pmod{n}$ si esegue velocemente grazie all'aritmetica modulare e al Fast Powering Algorithm.
+\end{itemize}
+
+\noindent \textbf{Esempio di esecuzione di RSA:}
+Alice vuole inviare a Bob il messaggio $M = 4$. La chiave pubblica di Bob è $(n, e) = (143, 7)$.
+\begin{itemize}
+    \item \emph{Setup di Bob (nascosto):} $143 = 11 \cdot 13$, quindi $\varphi(143) = (11 - 1)(13 - 1) = 10 \cdot 12 = 120$. $\mathrm{MCD}(7, 120) = 1$. Bob aveva calcolato $d$ risolvendo $7 x \equiv 1 \pmod{120}$, ottenendo $d = 103$ ($7 \cdot 103 = 721 = 6 \cdot 120 + 1$).
+    \item \emph{Cifratura (Alice):} Alice calcola $4^7 \pmod{143}$. Scriviamo $7 = [111]_2$:
+    \[
+        4^2 = 16 \pmod{143}, \qquad 4^4 = 16^2 = 256 \equiv 113 \pmod{143}
+    \]
+    \[
+        C \equiv 4^7 = 4 \cdot 16 \cdot 113 = 7232 \equiv 82 \pmod{143}
+    \]
+    Alice invia $C = 82$.
+    \item \emph{Decifratura (Bob):} Bob calcola $82^{103} \pmod{143}$. Scrivendo $103 = [1100111]_2$:
+    \[
+        82^{103} = 82^{2^6} \cdot 82^{2^5} \cdot 82^{2^2} \cdot 82^{2^1} \cdot 82^{2^0} \equiv 4 \pmod{143}
+    \]
+    Bob recupera il messaggio originale $M = 4$.
+\end{itemize}
+
+\section{Combinatoria e Cardinalità}
+
+\subsection{Cardinalità di Insiemi Finiti}
+
+\noindent \textbf{Definizione (Equipotenza):} Siano $A$ e $B$ insiemi. Diremo che $A$ e $B$ hanno la \emph{stessa cardinalità}, e scriveremo $|A| = |B|$, se esiste una funzione biettiva $f : A \to B$.
+\begin{itemize}
+    \item \textbf{Osservazione:} Avere la stessa cardinalità è una relazione di equivalenza (riflessiva tramite $\mathrm{id}_A$, simmetrica tramite $f^{-1}$, transitiva tramite $g \circ f$).
+\end{itemize}
+
+\noindent \textbf{Definizione (Cardinalità finita):} Definiamo gli insiemi campione $I_0 = \emptyset$, $I_1 = \{0\}$, $I_2 = \{0, 1\}$, \dots, $I_n = \{0, 1, 2, \dots, n - 1\}$. Se $|A| = |I_n|$, allora $A$ ha $n$ elementi e si scrive $|A| = n$ ($|I_n| = n$).
+
+\noindent \textbf{Proprietà della cardinalità (per $|A| = n, \, |B| = m$):}
+\begin{enumerate}
+    \item $|A \times B| = |A| \cdot |B| = n \cdot m$. In generale, se $A_1, \dots, A_k$ sono insiemi finiti, $|A_1 \times \dots \times A_k| = |A_1| \cdot |A_2| \cdots |A_k|$; in particolare $|\underbrace{A \times \dots \times A}_{k \text{ volte}}| = |A|^k$.
+    \item Se $A \cap B = \emptyset$, allora $|A \cup B| = |A| + |B| = n + m$. In generale (Principio di inclusione-esclusione per 2 insiemi):
+    \[
+        |A \cup B| = |A| + |B| - |A \cap B|
+    \]
+\end{enumerate}
+
+\noindent \textbf{Proposizione (Numero di funzioni tra insiemi finiti):} Siano $A$ e $B$ insiemi finiti e sia $B^A = \{f : A \to B \mid f \text{ è funzione}\}$. Allora:
+\[
+    |B^A| = |B|^{|A|}
+\]
+
+\noindent \textbf{Dimostrazione:} Sia $A = \{a_1, \dots, a_n\}$. Mostriamo che la funzione $\Gamma : B^A \to B^{|A|}$ definita da $f \mapsto (f(a_1), \dots, f(a_n))$ è una biiezione. Infatti, due funzioni $f, g \in B^A$ sono uguali se e solo se $f(a) = g(a)$ per ogni $a \in A$, ossia una funzione è completamente determinata dai suoi valori sugli elementi di $A$. Dunque $|B^A| = |B^n| = |B|^n = |B|^{|A|}$. $\blacksquare$
+
+\noindent \textbf{Corollario (Seconda dimostrazione di $|\mathcal{P}(X)| = 2^{|X|}$):} Se $X$ è un insieme finito, allora $|\mathcal{P}(X)| = 2^{|X|}$.
+
+\noindent \textbf{Dimostrazione:} Dato $B \subseteq X$, definiamo la \emph{funzione caratteristica} di $B$, $\chi_B : X \to \{0, 1\}$, come:
+\[
+    \chi_B(a) = \begin{cases} 1 & \text{se } a \in B \\ 0 & \text{se } a \notin B \end{cases}
+\]
+(Esercizio: la funzione $\mathcal{P}(X) \to \{0, 1\}^X$ data da $B \mapsto \chi_B$ è una biiezione). Pertanto $|\mathcal{P}(X)| = |\{0, 1\}^X| = 2^{|X|}$. $\blacksquare$
+
+\subsection{Disposizioni, Permutazioni e Combinazioni}
+
+\noindent \textbf{Definizione (Fattoriale):} Sia $n \in \mathbb{N}$. Si definisce ricorsivamente $0! = 1$, e per $n \ge 1$, $n! = n \cdot (n - 1)!$.
+
+\noindent \textbf{Proposizione (Numero di funzioni iniettive / Disposizioni semplici):} Siano $A$ e $B$ insiemi finiti con $|A| = k \le n = |B|$. Allora il numero di funzioni iniettive $f : A \to B$ è:
+\[
+    n \cdot (n - 1) \cdots (n - k + 1) = \frac{n!}{(n - k)!}
+\]
+
+\noindent \textbf{Dimostrazione:} Scriviamo $A = \{a_1, \dots, a_k\}$. Una funzione iniettiva $f : A \to B$ corrisponde univocamente ad una $k$-upla $(b_1, \dots, b_k)$ di elementi distinti di $B$ (ponendo $b_i = f(a_i)$):
+\begin{itemize}
+    \item Numero di possibilità per $b_1$: $n$.
+    \item Numero di possibilità per $b_2$ (diverso da $b_1$): $n - 1$.
+    \item Numero di possibilità per $b_3$ (diverso da $b_1, b_2$): $n - 2$.
+    \item $\dots$
+    \item Numero di possibilità per $b_k$: $n - k + 1$.
+\end{itemize}
+Moltiplicando le scelte si ottiene $n(n - 1)\cdots(n - k + 1) = \frac{n!}{(n - k)!}$. $\blacksquare$
+\begin{itemize}
+    \item \textbf{Esempio:} Il numero di funzioni iniettive da $A = \{1, 2\}$ a $B = \{a, b, c\}$ è $3 \cdot 2 = 6$. Se invece $|A| > |B|$, il numero di funzioni iniettive è $0$.
+\end{itemize}
+
+\noindent \textbf{Teorema (Principio dei Cassetti / Pigeonhole Principle):} Siano $A$ e $B$ insiemi finiti con $|A| = |B|$ e sia $f : A \to B$ una funzione. Allora sono equivalenti:
+\begin{enumerate}
+    \item[(i)] $f$ è iniettiva;
+    \item[(ii)] $f$ è suriettiva;
+    \item[(iii)] $f$ è biettiva.
+\end{enumerate}
+\emph{(Intuizione: se hai $n$ cassetti e $n$ calzini, mettere al più un calzino per cassetto equivale a riempire tutti i cassetti).}
+
+\noindent \textbf{Corollario:} Se $|A| = n$, il numero di funzioni biettive $f : A \to A$ è $\frac{n!}{(n - n)!} = \frac{n!}{0!} = n!$.
+
+\noindent \textbf{Definizione (Permutazione e Gruppo Simmetrico):} Una funzione biettiva $f : A \to A$ si dice \emph{permutazione} di $A$. L'insieme delle permutazioni di $A$ si denota con $\mathrm{Sym}(A)$, e vale $|\mathrm{Sym}(A)| = |A|!$.
+
+\noindent \textbf{Definizione (Disposizioni semplici):} Il numero di modi di scegliere $k$ oggetti distinti da un insieme con $n$ oggetti in modo \emph{ordinato} si chiama numero delle \emph{disposizioni semplici} di $n$ oggetti di classe $k$, denotato con $D(n, k)$:
+\[
+    D(n, k) = \frac{n!}{(n - k)!} \qquad (\text{coincide col numero di funzioni iniettive})
+\]
+
+\noindent \textbf{Definizione (Coefficiente binomiale):} Per $n, k \in \mathbb{N}$ con $k \le n$, si definisce il \emph{coefficiente binomiale} "$\,n$ su $k\,$":
+\[
+    \binom{n}{k} = \frac{n!}{k!(n - k)!} \qquad \left(\text{con } \binom{n}{0} = 1 \;\; \forall n \in \mathbb{N}\right)
+\]
+
+\noindent \textbf{Lemma (Identità di simmetria e Identità di Stifel):} Siano $n, k \in \mathbb{N}$ con $k \le n$. Allora:
+\begin{enumerate}
+    \item $\binom{n}{k} = \binom{n}{n - k}$
+    \item Per $1 \le k \le n - 1$, $\binom{n}{k} = \binom{n-1}{k} + \binom{n-1}{k-1}$
+\end{enumerate}
+
+\noindent \textbf{Dimostrazione:}
+\begin{enumerate}
+    \item $\binom{n}{n - k} = \frac{n!}{(n - k)!(n - (n - k))!} = \frac{n!}{(n - k)!k!} = \binom{n}{k}$.
+    \item
+    \begin{align*}
+        \binom{n-1}{k} + \binom{n-1}{k-1} &= \frac{(n-1)!}{k!(n - 1 - k)!} + \frac{(n-1)!}{(k - 1)!(n - k)!} \\
+        &= \frac{(n-1)!(n - k) + (n-1)! \cdot k}{k!(n - k)!} = \frac{(n-1)! \cdot n}{k!(n - k)!} = \frac{n!}{k!(n - k)!} = \binom{n}{k} \qquad \blacksquare
+    \end{align*}
+\end{enumerate}
+
+\noindent \textbf{Teorema (Combinazioni semplici / Sottoinsiemi di cardinalità $k$):} Sia $A$ un insieme finito con $|A| = n$ e sia $0 \le k \le n$. Allora il numero di sottoinsiemi di $A$ di cardinalità $k$ (detti \emph{combinazioni semplici} di $k$ oggetti distinti scelti in un insieme di $n$ elementi senza ordine) è $\binom{n}{k}$.
+
+\noindent \textbf{Dimostrazione (per induzione su $n \ge 0$):}
+\begin{itemize}
+    \item \emph{Base ($n = 0$):} Allora $k = 0$, e l'unico sottoinsieme di $\emptyset$ ha cardinalità $0$, quindi $1 = \binom{0}{0}$.
+    \item \emph{Passo induttivo:} Supponiamo il teorema vero per insiemi di cardinalità $n - 1$, e sia $A = \{a_1, \dots, a_n\}$ con $|A| = n$. Se $k = 0$ o $k = n$, il risultato è banalmente $1 = \binom{n}{0} = \binom{n}{n}$. Sia dunque $1 \le k \le n - 1$ e poniamo $B = \{a_1, \dots, a_{n-1}\}$ ($|B| = n - 1$). Dividiamo i sottoinsiemi $Y \subseteq A$ con $|Y| = k$ in due famiglie disgiunte:
+    \begin{enumerate}
+        \item $a_n \notin Y \iff Y \subseteq B$ con $|Y| = k$: per ipotesi induttiva sono $\binom{n-1}{k}$.
+        \item $a_n \in Y \iff Y = Y' \cup \{a_n\}$ con $Y' \subseteq B$ e $|Y'| = k - 1$: per ipotesi induttiva sono $\binom{n-1}{k-1}$.
+    \end{enumerate}
+    Sommando e applicando il lemma precedente, il numero totale è $\binom{n-1}{k} + \binom{n-1}{k-1} = \binom{n}{k}$. $\blacksquare$
+\end{itemize}
+
+\subsection{Contare l'Infinito e Cardinalità Numerabile}
+
+\noindent \textbf{Definizione (Insieme infinito e Insieme numerabile):}
+\begin{itemize}
+    \item Un insieme $X$ si dice \emph{infinito} se esiste un sottoinsieme proprio $Y \subsetneq X$ ed una funzione biettiva $f : X \to Y$. (Ad esempio $\mathbb{N}$ è infinito perché $f : \mathbb{N} \to P = \{2n \mid n \in \mathbb{N}\}$ definita da $f(n) = 2n$ è biettiva).
+    \item Un insieme $X$ che ha la stessa cardinalità di $\mathbb{N}$ (cioè $\exists f : \mathbb{N} \to X$ biettiva) si dice \emph{numerabile}.
+\end{itemize}
+
+\noindent \textbf{Teorema:} L'unione numerabile di insiemi numerabili è numerabile.
+
+\noindent \textbf{Dimostrazione:} Siano $A_1, A_2, A_3, \dots$ insiemi numerabili a due a due disgiunti ($|A_i| = |\mathbb{N}|$ e $A_i \cap A_j = \emptyset$ per $i \neq j$), con $A_i = \{a_{i,1}, a_{i,2}, a_{i,3}, \dots\}$. Disponiamo gli elementi in una griglia infinita e li enumeriamo lungo le \emph{antidiagonali}:
+\[
+    \begin{array}{cccc}
+        A_1 : & a_{11} & a_{12} & a_{13} \dots \\
+        A_2 : & a_{21} & a_{22} & a_{23} \dots \\
+        \vdots & \vdots & \vdots & \ddots
+    \end{array}
+\]
+Definiamo $f : \mathbb{N} \to \bigcup_{i=1}^\infty A_i$ ponendo $f(0) = a_{11}, \, f(1) = a_{12}, \, f(2) = a_{21}, \, f(3) = a_{31}, \, f(4) = a_{22}, \, f(5) = a_{13}, \dots$. Questa funzione è una biiezione, quindi l'unione è numerabile. $\blacksquare$
+
+\noindent \textbf{Corollario:} Gli insiemi $\mathbb{Z}$, $\mathbb{N} \times \mathbb{N}$ e $\mathbb{Q}$ sono numerabili.
+
+\noindent \textbf{Dimostrazione:}
+\begin{itemize}
+    \item $\mathbb{Z} = \mathbb{N} \cup \{-1, -2, -3, \dots\}$ è unione di due insiemi numerabili, quindi è numerabile.
+    \item $\mathbb{N} \times \mathbb{N} = \bigcup_{i=0}^\infty \{(i, 0), (i, 1), (i, 2), \dots\}$ è unione numerabile di insiemi numerabili, quindi è numerabile.
+    \item La funzione $f : \mathbb{Z} \times (\mathbb{N} \setminus \{0\}) \to \mathbb{Q}$ data da $(a, b) \mapsto \frac{a}{b}$ è suriettiva (ma non iniettiva, es. $\frac{1}{2} = \frac{2}{4}$). Poiché $\mathbb{N} \subseteq \mathbb{Q}$, si ha $|\mathbb{N}| \le |\mathbb{Q}| \le |\mathbb{Z} \times (\mathbb{N} \setminus \{0\})| = |\mathbb{N}|$, quindi $|\mathbb{Q}| = |\mathbb{N}|$. $\blacksquare$
+\end{itemize}
+
+\noindent \textbf{Teorema di Cantor:} Sia $A$ un insieme. Allora $\mathcal{P}(A)$ (l'insieme delle parti di $A$) ha cardinalità strettamente maggiore di $A$, ovvero $|A| < |\mathcal{P}(A)|$. In particolare, se $A$ è numerabile, $\mathcal{P}(A)$ \textbf{non è numerabile}.
+
+\noindent \textbf{Dimostrazione (Argomento diagonale di Cantor):} È chiaro che $f : A \to \mathcal{P}(A)$ data da $x \mapsto \{x\}$ è iniettiva, quindi $|A| \le |\mathcal{P}(A)|$. Ricordiamo che esiste una biiezione $\mathcal{P}(A) \to \{0, 1\}^A$ ($B \mapsto \chi_B$). Mostriamo per assurdo che non esiste alcuna biiezione $g : A \to \{0, 1\}^A$ nel caso numerabile $A = \mathbb{N}$. Se esistesse, potremmo elencare tutte le funzioni di $\{0, 1\}^\mathbb{N}$ come $\alpha_1, \alpha_2, \alpha_3, \dots$:
+\[
+    \begin{array}{c|cccc}
+        \alpha_1 & a_{11} & a_{12} & a_{13} & \dots \\
+        \alpha_2 & a_{21} & a_{22} & a_{23} & \dots \\
+        \alpha_3 & a_{31} & a_{32} & a_{33} & \dots \\
+        \vdots & \vdots & \vdots & \vdots & \ddots
+    \end{array}
+    \qquad (a_{ij} \in \{0, 1\})
+\]
+Definiamo una nuova funzione $\alpha : \mathbb{N} \to \{0, 1\}$ modificando gli elementi sulla diagonale:
+\[
+    \alpha(i) = \begin{cases} 0 & \text{se } a_{ii} = 1 \\ 1 & \text{se } a_{ii} = 0 \end{cases}
+\]
+Per costruzione $\alpha$ differisce da ogni $\alpha_i$ nell'$i$-esimo elemento ($\alpha(i) \neq a_{ii}$), quindi $\alpha$ non compare nella lista: assurdo! Dunque $|A| < |\mathcal{P}(A)|$. $\blacksquare$
+
+\noindent \textbf{Notazione e Ipotesi del Continuo:}
+\begin{itemize}
+    \item La cardinalità di $\mathbb{N}$ si denota con $\aleph_0$ (\emph{alef-zero}): $|\mathbb{N}| = \aleph_0$.
+    \item La cardinalità di $\mathcal{P}(\mathbb{N})$ (e di $\mathbb{R}$) si denota con $\mathfrak{c} = 2^{\aleph_0}$ (\emph{cardinalità del continuo}).
+    \item \emph{Ipotesi del Continuo:} Non esiste alcun insieme $X$ con $\aleph_0 < |X| < 2^{\aleph_0}$ (ossia $|\mathbb{R}| = \aleph_1$; è indipendente dagli assiomi standard della teoria degli insiemi).
+\end{itemize}
+
+\section{Relazioni d'Ordine, Reticoli e Algebre di Boole}
+
+\subsection{Insiemi Parzialmente Ordinati (Poset)}
+
+\noindent \textbf{Definizione (Relazione d'ordine parziale e Poset):} Sia $A$ un insieme. Una relazione binaria $\le$ su $A$ (scritta come sottoinsieme di $A \times A$) si dice \emph{relazione d'ordine parziale} se soddisfa le proprietà:
+\begin{enumerate}
+    \item \emph{Riflessiva:} $a \le a \quad \forall a \in A$;
+    \item \emph{Antisimmetrica:} se $a \le b$ e $b \le a$, allora $a = b$;
+    \item \emph{Transitiva:} se $a \le b$ e $b \le c$, allora $a \le c$.
+\end{enumerate}
+La coppia $(A, \le)$ prende il nome di \emph{poset} (\emph{Partially Ordered Set}, insieme parzialmente ordinato). "Parziale" significa che non tutti gli elementi di $A$ sono per forza confrontabili tra loro.
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item \textbf{Insieme delle parti $(\mathcal{P}(X), \subseteq)$:} Dato un insieme $X$, l'inclusione è una relazione d'ordine parziale: $\forall A, B, C \subseteq X$, $A \subseteq A$ (riflessiva); se $A \subseteq B$ e $B \subseteq A$, allora $A = B$ (antisimmetrica); se $A \subseteq B$ e $B \subseteq C$, allora $A \subseteq C$ (transitiva).
+    \item \textbf{La divisibilità sui naturali $(\mathbb{N}, \mid)$:}
+    \begin{itemize}
+        \item \emph{Riflessiva:} $a \mid a$ poiché $a = a \cdot 1$.
+        \item \emph{Antisimmetrica:} Se $a \mid b$ e $b \mid a$, allora $b = a \cdot c$ e $a = b \cdot d$ con $c, d \in \mathbb{N}$. Se $a = 0$, $b = 0 \cdot c = 0 = a$; se $a \neq 0$, $a = a \cdot c \cdot d \implies c \cdot d = 1 \implies c = d = 1 \implies a = b$.
+        \item \emph{Transitiva:} Se $a \mid b$ ($b = a \cdot x$) e $b \mid c$ ($c = b \cdot y$), allora $c = a \cdot (x \cdot y) \implies a \mid c$.
+    \end{itemize}
+\end{enumerate}
+
+\noindent \textbf{Definizione (Catena e Relazione di copertura):}
+\begin{itemize}
+    \item Una \emph{catena} è un insieme totalmente ordinato, ovvero in cui ogni coppia di elementi $a, b \in A$ è confrontabile ($a \le b$ oppure $b \le a$).
+    \item Dati $a, b \in A$ in un poset $(A, \le)$, si dice che $b$ \emph{copre} $a$ (denotato con $a \lessdot b$) se $a < b$ ($a \le b$ e $a \neq b$) e non esiste alcun elemento $c \in A$ tale che $a < c < b$. (Alla base dei diagrammi di Hasse).
+\end{itemize}
+
+\subsection{Elementi Particolari in un Poset}
+
+\noindent \textbf{Definizione (Minimo, Massimo, Minimali, Massimali):} Sia $(A, \le)$ un poset.
+\begin{enumerate}
+    \item $m \in A$ si dice \emph{minimo} di $A$ se $m \le a \quad \forall a \in A$.
+    \item $M \in A$ si dice \emph{massimo} di $A$ se $a \le M \quad \forall a \in A$.
+    \item $m \in A$ si dice \emph{minimale} se non esiste alcun $a \in A$ tale che $a < m$ (ossia $\forall a \in A$, $a \le m \implies a = m$).
+    \item $M \in A$ si dice \emph{massimale} se non esiste alcun $a \in A$ tale che $M < a$ (ossia $\forall a \in A$, $M \le a \implies a = M$).
+\end{enumerate}
+
+\noindent \textbf{Definizione (Minoranti, Maggioranti, Infimo, Supremo):} Sia $(A, \le)$ un poset e sia $B \subseteq A$.
+\begin{enumerate}
+    \item[(i)] Un elemento $a \in A$ si dice \emph{minorante} di $B$ se $a \le b \quad \forall b \in B$.
+    \item[(ii)] Un elemento $a \in A$ si dice \emph{maggiorante} di $B$ se $b \le a \quad \forall b \in B$.
+    \item[(iii)] L'\emph{estremo inferiore} (o \emph{infimo}) di $B$, denotato con $\inf(B)$, è il \emph{massimo} dei minoranti di $B$ (se esiste).
+    \item[(iv)] L'\emph{estremo superiore} (o \emph{supremo}) di $B$, denotato con $\sup(B)$, è il \emph{minimo} dei maggioranti di $B$ (se esiste).
+\end{enumerate}
+\noindent \textbf{Notazione:} Per una coppia di elementi $\{x, y\}$, si scrive $x \wedge y := \inf(\{x, y\})$ (\emph{meet}) e $x \vee y := \sup(\{x, y\})$ (\emph{join}).
+
+\subsection{Reticoli e Algebre di Boole}
+
+\noindent \textbf{Definizione (Reticolo):} Un poset $(L, \le)$ si dice \emph{reticolo} se per ogni coppia $x, y \in L$ esistono sia $x \wedge y = \inf(\{x, y\})$ che $x \vee y = \sup(\{x, y\})$.
+
+\noindent \textbf{Proposizione (Proprietà algebriche di un reticolo):} In un reticolo $(L, \le)$ valgono, per ogni $a, b, c \in L$:
+\begin{enumerate}
+    \item \emph{Commutatività:} $a \wedge b = b \wedge a$ e $a \vee b = b \vee a$.
+    \item \emph{Associatività:} $(a \wedge b) \wedge c = a \wedge (b \wedge c)$ e $(a \vee b) \vee c = a \vee (b \vee c)$.
+    \item \emph{Assorbimento:} $a \vee (a \wedge b) = a$ e $a \wedge (a \vee b) = a$.
+    \item \emph{Idempotenza:} $a \wedge a = a$ e $a \vee a = a$.
+\end{enumerate}
+Un reticolo può essere definito algebricamente come una tripla $(L, \wedge, \vee)$ soddisfacente queste proprietà.
+
+\noindent \textbf{Definizione (Reticolo distributivo):} Un reticolo $(L, \wedge, \vee)$ si dice \emph{distributivo} se valgono le leggi distributive:
+\[
+    a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c) \qquad \text{e} \qquad a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)
+\]
+
+\noindent \textbf{Definizione (Algebra di Boole):} Un reticolo \emph{limitato} (cioè dotato di minimo $0$ e massimo $1$) e \emph{distributivo} $(L, \le, 0, 1)$ si dice \emph{complementato} se $\forall a \in L, \; \exists \bar{a} \in L$ (detto \emph{complemento} di $a$) tale che:
+\[
+    a \wedge \bar{a} = 0 \qquad \text{e} \qquad a \vee \bar{a} = 1
+\]
+Un reticolo limitato, distributivo e complementato si chiama \emph{Algebra di Boole}. Spesso un'algebra di Boole è segnata come una $6$-upla $(B, +, \cdot, 0, 1, \bar{\phantom{a}})$ (somma $\vee$, prodotto $\wedge$, complemento).
+
+\noindent \textbf{Definizione (Atomo):} In un'algebra di Boole $B$, un elemento non nullo $x \in B$ ($x \neq 0$) si dice \emph{atomo} se $\forall y \in B$, $y \le x \implies y = 0$ oppure $y = x$ (ossia copre direttamente $0$).
+
+\noindent \textbf{Teorema di Rappresentazione di Stone (per Algebre di Boole finite):} Ogni algebra di Boole finita $B$ è \emph{isomorfa} all'algebra delle parti $(\mathcal{P}(X), \cup, \cap, \emptyset, X, \bar{\phantom{a}})$ dell'insieme $X$ dei suoi atomi. In particolare, per ogni algebra di Boole finita si ha $|B| = 2^n$ (dove $n = |X|$ è il numero degli atomi).
+
+\section{Strutture Algebriche e Gruppi}
+
+\subsection{Semigruppi, Monoidi e Gruppi}
+
+\noindent \textbf{Definizione (Semigruppo):} Data una coppia $(S, *)$, dove $S$ è un insieme non vuoto e $* : S \times S \to S$ è un'operazione binaria interna, $(S, *)$ si dice \emph{semigruppo} se $*$ è associativa:
+\[
+    (a * b) * c = a * (b * c) \qquad \forall a, b, c \in S
+\]
+\begin{itemize}
+    \item \textbf{Esempi:} $(\mathbb{N}, +)$, $(\mathbb{R}, \cdot)$, $(\mathbb{Z}, +)$, $(\mathcal{P}(X), \cup)$, $(\mathcal{P}(X), \cap)$ sono semigruppi.
+    \item \textbf{Controesempi:} $(\mathbb{N}, -)$ non è un semigruppo perché la sottrazione non è un'operazione interna in $\mathbb{N}$ ($1 - 3 \notin \mathbb{N}$); $(\mathbb{Z}, -)$ non è un semigruppo perché la sottrazione non è associativa: $(2 - 3) - 1 = -2 \neq 0 = 2 - (3 - 1)$.
+\end{itemize}
+
+\noindent \textbf{Definizione (Monoide):} Un semigruppo $(S, *)$ si dice \emph{monoide} se ammette un \emph{elemento neutro} $1 \in S$ (o $0$ in notazione additiva) rispetto all'operazione:
+\[
+    \exists 1 \in S \text{ t.c. } \forall a \in S, \quad a * 1 = a = 1 * a
+\]
+\begin{itemize}
+    \item \textbf{Esempi:} $(\mathbb{N}, +)$ (neutro $0$), $(\mathbb{N}, \cdot)$ (neutro $1$), $(\mathbb{Z}, +)$, $(\mathbb{Q}, \cdot)$, $(\mathcal{P}(X), \cap)$ (neutro $X$), $(\mathcal{P}(X), \cup)$ (neutro $\emptyset$) sono monoidi.
+    \item \textbf{Controesempio:} $(2\mathbb{N}_{>0}, +)$ (insieme degli interi pari positivi) è un semigruppo ma non un monoide (manca l'elemento neutro $0$).
+\end{itemize}
+
+\noindent \textbf{Definizione (Gruppo):} Un monoide $(G, \cdot)$ si dice \emph{gruppo} se ogni elemento ammette un inverso (unico):
+\[
+    \forall g \in G, \; \exists h \in G \text{ t.c. } g \cdot h = h \cdot g = 1_G
+\]
+(L'inverso di $g$ si denota con $g^{-1}$, oppure $-g$ in notazione additiva).
+
+\noindent \textbf{Esempi:}
+\begin{itemize}
+    \item $(\mathbb{Z}, +)$, $(\mathbb{Q}, +)$, $(\mathbb{R}, +)$ sono gruppi.
+    \item $(\mathbb{Q}, \cdot)$ \textbf{non} è un gruppo perché $0$ non ha inverso; invece $(\mathbb{Q} \setminus \{0\}, \cdot)$ è un gruppo!
+    \item $(\mathbb{Z}/n\mathbb{Z}, +)$ è un gruppo; invece $(\mathbb{Z}/n\mathbb{Z}, \cdot)$ \textbf{non} è un gruppo (perché $\overline{0}$ non ha inverso moltiplicativo).
+    \item Tuttavia, l'insieme degli elementi invertibili di $\mathbb{Z}/n\mathbb{Z}$, denotato con:
+    \[
+        U(\mathbb{Z}/n\mathbb{Z}) = \left\{\overline{a} \in \mathbb{Z}/n\mathbb{Z} \;\middle|\; \overline{a} \text{ è invertibile}\right\} = \left\{\overline{a} \in \mathbb{Z}/n\mathbb{Z} \;\middle|\; \mathrm{MCD}(a, n) = 1\right\}
+    \]
+    è un gruppo rispetto al prodotto, di cardinalità $|U(\mathbb{Z}/n\mathbb{Z})| = \varphi(n)$.
+    \item \textbf{Il Gruppo Simmetrico $(\mathrm{Sym}(X), \circ)$:} Dato un insieme $X$, $\mathrm{Sym}(X) = \{f : X \to X \mid f \text{ è biettiva}\}$ con l'operazione di composizione $\circ$ è un semigruppo (associativo), un monoide (elemento neutro $\mathrm{id}_X$) e un gruppo (ogni $f \in \mathrm{Sym}(X)$ è biettiva, quindi esiste $f^{-1} \in \mathrm{Sym}(X)$). Se $|X| = n$, allora $|\mathrm{Sym}(X)| = n!$. Per $n \ge 3$, $(\mathrm{Sym}(X), \circ)$ non è commutativo.
+\end{itemize}
+
+\subsection{Ordine di un Elemento in un Gruppo}
+
+\noindent \textbf{Definizione (Ordine di un elemento):} Sia $(G, \cdot)$ un gruppo e sia $g \in G$. L'\emph{ordine} di $g$, denotato con $|g|$, è il più piccolo intero positivo $n \in \mathbb{N}_{>0}$ tale che:
+\[
+    g^n = \underbrace{g \cdot g \cdots g}_{n \text{ volte}} = 1_G
+\]
+Se un tale $n$ non esiste, diciamo che $g$ ha \emph{ordine infinito} ($|g| = \infty$).
+
+\noindent \textbf{Esempi:}
+\begin{enumerate}
+    \item In $(\mathbb{Z}, +)$ (elemento neutro $0$): per $g = 1$, $1^n = \underbrace{1 + \dots + 1}_{n \text{ volte}} = n \neq 0$ per ogni $n > 0 \implies |1| = \infty$.
+    \item In $(U(\mathbb{Z}/n\mathbb{Z}), \cdot)$ (elemento neutro $\overline{1}$):
+    \begin{itemize}
+        \item \emph{Claim:} Per ogni $\overline{a} \in U(\mathbb{Z}/n\mathbb{Z})$, l'ordine $|\overline{a}|$ divide $\varphi(n)$.
+        \item \emph{Dimostrazione:} Per il Teorema di Eulero-Fermat, $\overline{a}^{\varphi(n)} = \overline{1}$. Dividiamo $\varphi(n)$ per $|\overline{a}|$: $\varphi(n) = q \cdot |\overline{a}| + r$ con $0 \le r < |\overline{a}|$. Allora:
+        \[
+            \overline{1} = \overline{a}^{\varphi(n)} = \overline{a}^{q \cdot |\overline{a}| + r} = \big(\overline{a}^{|\overline{a}|}\big)^q \cdot \overline{a}^r = \overline{1}^q \cdot \overline{a}^r = \overline{a}^r
+        \]
+        Per minimalità di $|\overline{a}|$, deve essere $r = 0$, quindi $|\overline{a}| \mid \varphi(n)$. $\blacksquare$
+    \end{itemize}
+    \item \emph{Esempio numerico:} In $U(\mathbb{Z}/15\mathbb{Z}) = \{\overline{1}, \overline{2}, \overline{4}, \overline{7}, \overline{8}, \overline{11}, \overline{13}, \overline{14}\}$, si ha $\varphi(15) = (3 - 1)(5 - 1) = 8$. Calcoliamo l'ordine di $\overline{2}$: $\overline{2}^1 = \overline{2}$, $\overline{2}^2 = \overline{4}$, $\overline{2}^3 = \overline{8}$, $\overline{2}^4 = \overline{16} = \overline{1} \implies |\overline{2}| = 4$ (infatti $4 \mid 8$). Inoltre $|\overline{1}| = 1$.
+\end{enumerate}
+
+\subsection{Permutazioni e Decomposizione in Cicli Disgiunti}
+
+Consideriamo il gruppo simmetrico $\mathrm{Sym}(X)$ con $X = \{1, \dots, n\}$ (denotato anche con $S_n$). Una permutazione $\sigma \in S_5$ con $\sigma(1)=5, \sigma(2)=1, \sigma(3)=4, \sigma(4)=3, \sigma(5)=2$ si scrive in notazione matriciale come:
+\[
+    \sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 5 & 1 & 4 & 3 & 2 \end{pmatrix}
+\]
+Data un'altra permutazione $\gamma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 2 & 1 & 5 & 3 & 4 \end{pmatrix}$, la composizione $\sigma \circ \gamma$ (applicando prima $\gamma$ e poi $\sigma$) è:
+\[
+    \sigma \circ \gamma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 5 & 1 & 4 & 3 & 2 \end{pmatrix} \circ \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 2 & 1 & 5 & 3 & 4 \end{pmatrix} = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 1 & 5 & 2 & 4 & 3 \end{pmatrix}
+\]
+(Esercizio: calcolare $\gamma \circ \sigma$ e verificare che $\sigma \circ \gamma \neq \gamma \circ \sigma$). \\
+L'inversa $\sigma^{-1}$ si ottiene scambiando le due righe e riordinando la prima:
+\[
+    \sigma^{-1} = \begin{pmatrix} 5 & 1 & 4 & 3 & 2 \\ 1 & 2 & 3 & 4 & 5 \end{pmatrix} = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 2 & 5 & 4 & 3 & 1 \end{pmatrix}
+\]
+Calcoliamo le potenze di $\sigma$:
+\[
+    \sigma^2 = \sigma \circ \sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 2 & 5 & 3 & 4 & 1 \end{pmatrix}, \qquad \sigma^3 = \sigma^2 \circ \sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 1 & 2 & 4 & 3 & 5 \end{pmatrix}
+\]
+(Esercizio: calcolare tutti i passaggi fino a $\sigma^6 = \mathrm{id}$).
+
+\noindent \textbf{Definizione (Orbita):} Data una permutazione $\sigma \in \mathrm{Sym}(X)$ ed un elemento $x \in X$, l'\emph{orbita} di $x$ tramite $\sigma$ è l'insieme:
+\[
+    \mathcal{O}_\sigma(x) = \{\sigma^i(x) \mid i \in \mathbb{N}\}
+\]
+(Nell'esempio precedente: $\mathcal{O}_\sigma(1) = \{1, 5, 2\}$ poiché $1 \mapsto 5 \mapsto 2 \mapsto 1$).
+
+\noindent \textbf{Definizione (Ciclo):} Una permutazione $\sigma \in \mathrm{Sym}(X)$ si dice \emph{ciclo} di lunghezza $k$ se esistono $k$ elementi distinti $\{i_1, \dots, i_k\} \subseteq X$ tali che:
+\begin{enumerate}
+    \item $\sigma(i_j) = i_{j+1}$ per ogni $j = 1, \dots, k - 1$, e $\sigma(i_k) = i_1$;
+    \item $\forall l \notin \{i_1, \dots, i_k\}$, $\sigma(l) = l$.
+\end{enumerate}
+Scriviamo $\sigma = (i_1 \; i_2 \; \dots \; i_k)$. (Esempio: $\gamma \in S_5$ con $\gamma(1)=5, \gamma(5)=2, \gamma(2)=1, \gamma(3)=3, \gamma(4)=4$ è il ciclo di lunghezza 3 $\gamma = (1 \; 5 \; 2)$).
+
+\noindent \textbf{Lemma (Proprietà dei cicli):}
+\begin{enumerate}
+    \item Se $\sigma = (i_1 \; \dots \; i_k)$, allora $\sigma^{-1} = (i_k \; i_{k-1} \; \dots \; i_1)$.
+    \item Se $\sigma$ è un ciclo di lunghezza $k$, allora il suo ordine è $|\sigma| = k$.
+    \item Se $\sigma_1 = (i_1 \; \dots \; i_k)$ e $\sigma_2 = (j_1 \; \dots \; j_l)$ sono \emph{cicli disgiunti} (ossia $\{i_1, \dots, i_k\} \cap \{j_1, \dots, j_l\} = \emptyset$), allora commutano: $\sigma_1 \circ \sigma_2 = \sigma_2 \circ \sigma_1$.
+\end{enumerate}
+
+\noindent \textbf{Teorema (Decomposizione in cicli disgiunti):} Ogni permutazione $\pi \in \mathrm{Sym}(X)$ ($\pi \neq \mathrm{id}$) si scrive come prodotto (composizione) di cicli disgiunti $\pi = \sigma_1 \circ \dots \circ \sigma_t$, e tale decomposizione è unica a meno dell'ordine dei fattori.
+
+\noindent \textbf{Corollario (Ordine di una permutazione):} Se $\pi = \sigma_1 \circ \dots \circ \sigma_t$ è la decomposizione di $\pi$ in cicli disgiunti, allora:
+\[
+    |\pi| = \mathrm{mcm}(|\sigma_1|, \dots, |\sigma_t|)
+\]
+\begin{itemize}
+    \item \textbf{Esempio 1:} $\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 5 & 1 & 4 & 3 & 2 \end{pmatrix} = (1 \; 5 \; 2)(3 \; 4) \implies |\sigma| = \mathrm{mcm}(|(1 \; 5 \; 2)|, |(3 \; 4)|) = \mathrm{mcm}(3, 2) = 6$.
+    \item \textbf{Esempio 2:} $\pi = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 3 & 1 & 2 & 5 & 6 & 4 \end{pmatrix} = (1 \; 3 \; 2)(4 \; 5 \; 6) \implies |\pi| = \mathrm{mcm}(3, 3) = 3$.
+\end{itemize}
+
+\noindent \textbf{Corollario (Decomposizione in trasposizioni / 2-cicli):} Ogni permutazione si scrive come prodotto di cicli di lunghezza $2$ (trasposizioni):
+\[
+    (1 \; 2 \; 3 \; \dots \; n) = (1 \; n) \circ (1 \; n-1) \circ \dots \circ (1 \; 3) \circ (1 \; 2)
+\]
+(Esempio: $(1 \; 5 \; 2) = (1 \; 2)(1 \; 5)$ oppure $(1 \; 5)(5 \; 2)$; $(1 \; 2 \; 3)(4 \; 5 \; 6 \; 7) = (1 \; 3)(1 \; 2)(4 \; 7)(4 \; 6)(4 \; 5)$).
+
+\noindent \textbf{Teorema (Parità di una permutazione):} Se una permutazione si scrive come prodotto di un numero pari di cicli di lunghezza $2$, allora ogni altra sua scrittura come prodotto di $2$-cicli avrà un numero pari di fattori (e analogamente per un numero dispari).
+
+\noindent \textbf{Definizione:} Una permutazione $\sigma$ si dice \emph{pari} se è prodotto di un numero pari di $2$-cicli; se non è pari, si dice \emph{dispari}.
+
+\section{Teoria dei Grafi}
+
+\subsection{Definizioni di Base e Lemma della Stretta di Mano}
+
+\noindent \textbf{Problema storico (I 7 ponti di Königsberg):} La città di Königsberg ha 4 zone di terra ($A, B, C, D$) collegate da 7 ponti (2 tra $A$ e $D$, 2 tra $B$ e $D$, 1 tra $A$ e $C$, 1 tra $B$ e $C$, 1 tra $D$ e $C$). Si può modellizzare con un multigrafo dove i vertici sono $V = \{v_1, v_2, v_3, v_4\}$ (corrispondenti ad $A, B, C, D$) e gli archi sono i 7 ponti.
+
+\noindent \textbf{Notazione:} Dato un insieme $V$, indichiamo con $V^{(k)} = \{X \subseteq V \mid |X| = k\}$ l'insieme dei sottoinsiemi di $V$ di cardinalità $k$.
+
+\noindent \textbf{Definizione (Multigrafo e Grafo):} Un \emph{multigrafo} è una terna $G = (V, E, \varphi)$ dove:
+\begin{itemize}
+    \item $V$ è un insieme non vuoto detto \emph{insieme dei vertici};
+    \item $E$ è un insieme detto \emph{insieme degli archi} (o \emph{edges});
+    \item $\varphi : E \to V^{(2)}$ è una funzione di incidenza che assegna ad ogni arco $e \in E$ i suoi due estremi $\varphi(e) = \{v_1, v_2\}$ con $v_1, v_2 \in V$ distinti.
+\end{itemize}
+\begin{itemize}
+    \item Due vertici $u, v \in V$ si dicono \emph{adiacenti} se $\exists e \in E$ tale che $\varphi(e) = \{u, v\}$.
+    \item Un vertice $v \in V$ e un arco $e \in E$ si dicono \emph{incidenti} se $v \in \varphi(e)$ (cioè $\varphi(e) = \{u, v\}$ per qualche $u \in V$).
+    \item $\varphi$ non è necessariamente iniettiva (possono esserci archi paralleli/multipli). Se $\varphi$ è iniettiva, il multigrafo si dice \emph{grafo} (semplice), e si indica semplicemente come $G = (V, E)$ con $E \subseteq V^{(2)}$.
+\end{itemize}
+
+\noindent \textbf{Definizione (Grado di un vertice):} Sia $G = (V, E, \varphi)$ un multigrafo. Il \emph{grado} di un vertice $v \in V$ è il numero di archi incidenti al vertice $v$:
+\[
+    d_G(v) = \left|\{e \in E \mid v \in \varphi(e)\}\right|
+\]
+
+\noindent \textbf{Lemma (Lemma della stretta di mano):} Per ogni multigrafo finito $G = (V, E, \varphi)$ vale:
+\[
+    \sum_{v \in V} d_G(v) = 2 |E|
+\]
+
+\noindent \textbf{Dimostrazione:} Contiamo in due modi diversi le coppie $(v, e) \in V \times E$ tali che $v \in \varphi(e)$:
+\begin{itemize}
+    \item Fissato $v \in V$, ci sono $d_G(v)$ archi incidenti a $v$, quindi il totale è $\sum_{v \in V} d_G(v)$.
+    \item Fissato $e \in E$, ogni arco ha esattamente $2$ estremi in $\varphi(e)$, quindi il totale è $2 |E|$. $\blacksquare$
+\end{itemize}
+\emph{(Interpretazione: in una festa tutti stringono la mano ad altri; la somma delle strette di mano di ciascuno è il doppio del numero totale di strette di mano avvenute).}
+
+\noindent \textbf{Corollario 1:} In ogni multigrafo finito, il numero di vertici di grado dispari è pari.
+
+\noindent \textbf{Dimostrazione:} Suddividiamo i vertici in base alla parità del grado:
+\[
+    2|E| = \sum_{v \in V} d_G(v) = \sum_{d_G(v) \text{ pari}} d_G(v) + \sum_{d_G(v) \text{ dispari}} d_G(v)
+\]
+Poiché $2|E|$ è pari e la prima somma a destra è pari, anche $\sum_{d_G(v) \text{ dispari}} d_G(v)$ deve essere pari. Una somma di numeri dispari è pari se e solo se il numero di addendi è pari. $\blacksquare$
+
+\noindent \textbf{Corollario 2:} Non esiste alcun multigrafo finito con esattamente un vertice di grado dispari.
+
+\subsection{Walks, Trails, Paths e Connessione}
+
+\noindent \textbf{Definizione (Walk, Trail, Path):} Sia $G = (V, E, \varphi)$ un multigrafo.
+\begin{itemize}
+    \item Un \emph{walk} (passeggiata) in $G$ è una sequenza alternata di vertici e archi:
+    \[
+        \gamma = (v_0, e_1, v_1, e_2, v_2, \dots, v_{n-1}, e_n, v_n)
+    \]
+    dove $\varphi(e_i) = \{v_{i-1}, v_i\}$ per ogni $1 \le i \le n$. (La lunghezza del walk è $n$).
+    \item Un walk si dice \emph{trail} (percorso) se tutti gli archi $e_1, \dots, e_n$ sono distinti (edges unici).
+    \item Un trail si dice \emph{path} (cammino) se tutti i vertici $v_0, v_1, \dots, v_n$ sono distinti, esclusi eventualmente $v_0$ e $v_n$ che possono essere uguali.
+    \item Un walk / trail / path si dice \emph{aperto} se $v_0 \neq v_n$, e \emph{chiuso} se $v_0 = v_n$.
+    \item Un \emph{trail chiuso} si chiama anche \emph{circuito}; un \emph{path chiuso} (con $n \ge 3$ in un grafo) si chiama \emph{ciclo}.
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Esempio:} Nel multigrafo con vertici $\{1, 2, 3, 4\}$ e archi $e_1, e_2, e_3$ tra $1$ e $2$, $e_4$ tra $1$ e $4$, $e_5$ tra $2$ e $4$, $e_6, e_7$ tra $2$ e $3$:
+    \begin{itemize}
+        \item $w = (1, e_1, 2, e_2, 1, e_1, 2, e_7, 3)$ è un \emph{walk} (ripete $e_1$).
+        \item $\gamma = (1, e_1, 2, e_3, 1, e_4, 4)$ è un \emph{trail} (archi tutti distinti, ma ripete il vertice $1$).
+        \item $p = (4, e_4, 1, e_1, 2)$ è un \emph{path} (vertici tutti distinti).
+    \end{itemize}
+    \item \textbf{Osservazione:} La concatenazione di due walks è sempre un walk; non è detto che concatenando due trails o due paths si ottenga un trail o un path.
+\end{itemize}
+
+\noindent \textbf{Definizione (Multigrafo connesso):} Un multigrafo $G$ si dice \emph{connesso} se $\forall u, v \in V$, esiste un walk tra $u$ e $v$ (equivalentemente, $\exists$ un path tra $u$ e $v$).
+
+\subsection{Grafi Euleriani e Algoritmo di Hierholzer}
+
+\noindent \textbf{Definizione (Trail euleriano, Circuito euleriano, Multigrafo euleriano):} Sia $G = (V, E, \varphi)$ un multigrafo.
+\begin{itemize}
+    \item Un trail $\gamma = (v_0, e_1, \dots, e_n, v_n)$ si dice \emph{trail euleriano} se $\{e_1, \dots, e_n\} = E$ (cioè visita tutti gli archi di $G$ esattamente una volta).
+    \item Un trail euleriano chiuso si dice \emph{circuito euleriano}.
+    \item Un multigrafo $G$ si dice \emph{euleriano} se ammette un circuito euleriano.
+\end{itemize}
+\emph{(Nel problema dei 7 ponti di Königsberg i vertici hanno gradi $3, 3, 3, 5$: non essendo tutti pari, il grafo non è euleriano).}
+
+\noindent \textbf{Lemma:} Sia $G$ un multigrafo finito senza vertici isolati ($d_G(v) > 0 \;\forall v$) in cui tutti i vertici hanno grado pari. Allora esiste un circuito (ciclo) in $G$.
+
+\noindent \textbf{Dimostrazione:} Prendiamo un vertice qualunque $v_1 \in V$. Poiché non ci sono vertici isolati e tutti i gradi sono pari, $d_G(v_1) \ge 2$. Esiste dunque un arco $e_1 \in E$ incidente a $v_1$, diciamo $\varphi(e_1) = \{v_1, v_2\}$. Poiché $d_G(v_2)$ è pari e $\ge 2$, esiste un arco $e_2 \neq e_1$ incidente a $v_2$, con $\varphi(e_2) = \{v_2, v_3\}$. Continuando così costruiamo un trail; poiché $G$ è finito, ad un certo punto dovremo visitare un vertice già incontrato, formando così un circuito chiuso. $\blacksquare$
+
+\noindent \textbf{Teorema di Eulero:} Un multigrafo finito $G$ (senza vertici isolati) è euleriano se e solo se è connesso e tutti i suoi vertici hanno grado pari.
+
+\noindent \textbf{Dimostrazione:}
+\begin{itemize}
+    \item ($\Rightarrow$) Supponiamo $G$ euleriano, quindi esiste un circuito euleriano $\gamma$. Poiché $\gamma$ tocca tutti gli archi e non vi sono vertici isolati, $\gamma$ tocca tutti i vertici, quindi $\forall u, v \in V$ esiste un walk lungo $\gamma$ tra $u$ e $v \implies G$ è connesso. Inoltre, ogni volta che $\gamma$ attraversa un vertice $v$, utilizza $2$ archi incidenti a $v$ (uno in entrata e uno in uscita, inclusi l'inizio e la fine del circuito chiuso). Poiché $\gamma$ percorre tutti gli archi una sola volta, $d_G(v)$ è pari per ogni $v \in V$.
+    \item ($\Leftarrow$) Supponiamo $G$ connesso con tutti i vertici di grado pari. Procediamo per induzione su $|E|$ (o tramite l'Algoritmo di Hierholzer):
+    \begin{enumerate}
+        \item Troviamo un circuito $C$ in $G$ (esiste per il Lemma precedente).
+        \item Consideriamo il sottografo $G' = G - C$ ottenuto rimuovendo gli archi di $C$. In $G'$ tutti i vertici continuano ad avere grado pari (abbiamo rimosso $2$ archi incidenti per ogni passaggio di $C$).
+        \item Applichiamo ricorsivamente il procedimento alle componenti connesse non banali di $G'$ per trovare circuiti disgiunti negli archi, e li "cuciamo" al circuito $C$ nei vertici in comune (che esistono perché $G$ è connesso), ottenendo un unico circuito euleriano. $\blacksquare$
+    \end{enumerate}
+\end{itemize}
+
+\noindent \textbf{Esempio (Algoritmo di Hierholzer):} Consideriamo il grafo con 5 vertici $v_1, v_2, v_3, v_4, v_5$ dove $d_G(v_1) = 2$ e $d_G(v_2) = d_G(v_3) = d_G(v_4) = d_G(v_5) = 4$ (tutti i gradi sono pari $\implies$ è euleriano).
+\begin{enumerate}
+    \item Prendiamo un primo ciclo $C_1 = (v_1, v_2, v_3, v_1)$.
+    \item Rimuoviamo gli archi di $C_1$: in $G_1 = G - C_1$, $v_1$ resta isolato (grado $0$), mentre $v_2, v_3$ hanno grado $2$ e $v_4, v_5$ hanno grado $4$.
+    \item Troviamo un ciclo $C_2$ in $G_1$ passante per un vertice già visitato (es. $v_2$): $C_2 = (v_2, v_4, v_5, v_2)$.
+    \item Rimuoviamo $C_2$: in $G_2 = G_1 - C_2$ resta un ultimo ciclo $C_3 = (v_2, v_5, v_3, v_4, v_2)$ (o simile) di grado $2$ su $\{v_2, v_3, v_4, v_5\}$.
+    \item Unendo $C_1, C_2, C_3$ si ottiene il circuito euleriano completo.
+\end{enumerate}
+
+\noindent \textbf{Definizione (Grafo semi-euleriano):} Un multigrafo $G = (V, E, \varphi)$ ammette un \emph{trail euleriano aperto} (percorre tutti gli archi senza tornare al punto di partenza) se possiede un trail $\gamma$ con $E(\gamma) = E$ e $v_0 \neq v_n$.
+
+\noindent \textbf{Corollario:} Un multigrafo connesso $G = (V, E, \varphi)$ (senza vertici isolati) ammette un trail euleriano aperto se e solo se possiede esattamente due vertici di grado dispari.
+
+\noindent \textbf{Dimostrazione:} Siano $u$ e $v$ gli unici due vertici di grado dispari. Aggiungendo un nuovo arco $e^*$ tra $u$ e $v$, si ottiene un multigrafo $G'$ connesso in cui tutti i vertici hanno grado pari. Per il Teorema di Eulero, $G'$ ammette un circuito euleriano. Rimuovendo l'arco aggiunto $e^*$ da tale circuito si ottiene un trail euleriano aperto in $G$ con estremi $u$ e $v$. (Non esiste alcun multigrafo con un solo vertice di grado dispari). $\blacksquare$
+
+\subsection{Sottografi, Distanza e Diametro}
+
+\noindent \textbf{Definizione (Sottografo, Sottografo indotto, Vertex-deleted subgraph):} Sia $G = (V, E)$ un grafo.
+\begin{itemize}
+    \item Un \emph{sottografo} di $G$ è un grafo $G' = (V', E')$ con $V' \subseteq V$ e $E' \subseteq E$.
+    \item Dato $S \subseteq V$, il \emph{sottografo indotto} da $S$ è $G[S] = (S, E')$, dove $E' = \{\{x, y\} \in E \mid x, y \in S\}$ (ha per vertici $S$ e tutti gli archi di $G$ che collegano vertici di $S$).
+    \item Dato $S \subseteq V$, il \emph{vertex-deleted subgraph} (grafo ottenuto eliminando i vertici di $S$) è $G - S = (V \setminus S, E'')$, dove $E'' = \{\{x, y\} \in E \mid \{x, y\} \cap S = \emptyset\}$ (ovvero $G - S = G[V \setminus S]$).
+\end{itemize}
+\begin{itemize}
+    \item \textbf{Esempio:} Sia $G$ il quadrato $ABCD$ con la diagonale $AC$:
+    \begin{itemize}
+        \item $G' = (\{A, D\}, \{\{A, D\}\})$ è un sottografo;
+        \item Per $S = \{A, C, D\}$, $G[S]$ è il triangolo $ACD$;
+        \item Per $S = \{A, C\}$, $G - S$ ha vertici $\{B, D\}$ e nessun arco (è disconnesso);
+        \item Per $S = \{B\}$, $G - S$ è il triangolo $ACD$.
+    \end{itemize}
+\end{itemize}
+
+\noindent \textbf{Definizione (Distanza e Diametro):} Sia $G = (V, E, \varphi)$ un multigrafo connesso.
+\begin{itemize}
+    \item Dati $u, v \in V$, la \emph{distanza} $d_G(u, v)$ è la minima lunghezza di un path (o walk) tra $u$ e $v$ in $G$.
+    \item Il \emph{diametro} di $G$ è $\mathrm{diam}(G) = \max \{d_G(u, v) \mid u, v \in V\}$.
+\end{itemize}
+
+\subsection{Grafi Hamiltoniani}
+
+\noindent \textbf{Definizione (Circuito hamiltoniano e Multigrafo hamiltoniano):} Sia $G = (V, E, \varphi)$ un multigrafo ($|V| \ge 3$).
+\begin{itemize}
+    \item Un path chiuso (ciclo) $\gamma$ in $G$ si dice \emph{circuito hamiltoniano} se $V(\gamma) = V$, ossia visita tutti i vertici di $G$ esattamente una volta (tranne il vertice di partenza/arrivo).
+    \item Un multigrafo $G$ si dice \emph{hamiltoniano} se ammette un circuito hamiltoniano.
+\end{itemize}
+
+\noindent \textbf{Fatto:} Decidere se un multigrafo è hamiltoniano oppure no è computazionalmente molto difficile (problema \textbf{NP-completo}).
+
+\noindent \textbf{Osservazioni:}
+\begin{itemize}
+    \item Il grafo ciclo $C_n$ ($n \ge 3$) è sempre hamiltoniano.
+    \item Un multigrafo $G$ con $n$ vertici è hamiltoniano se e solo se contiene un sottografo isomorfo a $C_n$.
+    \item Aggiungendo archi ad un grafo hamiltoniano, esso rimane hamiltoniano.
+    \item Il grafo completo $K_n = (\{1, \dots, n\}, \{1, \dots, n\}^{(2)})$ con $n \ge 3$ vertici è sempre hamiltoniano (es. $K_3$ triangolo, $K_4$, $K_5$).
+\end{itemize}
+
+\subsubsection{Condizioni Sufficienti per essere Hamiltoniani}
+
+\noindent \textbf{Teorema di Ore:} Sia $G = (V, E)$ un grafo semplice con $n = |V| \ge 3$ vertici. Se per ogni coppia di vertici distinti non adiacenti $v, w \in V$ vale:
+\[
+    d_G(v) + d_G(w) \ge n
+\]
+allora $G$ è hamiltoniano.
+
+\noindent \textbf{Corollario (Teorema di Dirac):} Sia $G = (V, E)$ un grafo semplice con $n = |V| \ge 3$ vertici. Supponiamo che per ogni $v \in V$ valga:
+\[
+    d_G(v) \ge \frac{n}{2}
+\]
+Allora $G$ è hamiltoniano.
+\begin{itemize}
+    \item \textbf{Esempio:} Su un grafo con $n = 5$ vertici e gradi $(4, 3, 3, 3, 3)$, ogni vertice ha grado $\ge 3 \ge \frac{5}{2}$, quindi per Dirac (e Ore, dato che $3 + 3 = 6 \ge 5$) il grafo è hamiltoniano.
+\end{itemize}
+
+\subsubsection{Condizioni Necessarie per essere Hamiltoniani}
+
+Se $G = (V, E)$ è un grafo hamiltoniano ($|V| \ge 3$):
+\begin{enumerate}
+    \item $G$ è connesso e $d_G(v) \ge 2 \quad \forall v \in V$ (non ci possono essere vertici di grado $1$).
+    \item Per ogni sottoinsieme proprio non vuoto di vertici $S \subsetneq V$, vale:
+    \[
+        \#(\text{componenti connesse di } G - S) \le |S|
+    \]
+    \emph{(Intuizione: in un ciclo $C_n$, rimuovere $k$ vertici spezza il ciclo in al più $k$ componenti connesse; poiché un grafo hamiltoniano $G$ si ottiene da $C_n$ aggiungendo archi, aggiungere archi non aumenta mai il numero di componenti connesse).}
+\end{enumerate}
+
+\noindent \textbf{Definizione (Cut-vertex e Ponte):}
+\begin{itemize}
+    \item Un vertice $v \in V$ si dice \emph{cut-vertex} se $G - \{v\}$ è disconnesso (ha più componenti connesse di $G$). Se $G$ ha un cut-vertex, \textbf{non è hamiltoniano} (infatti $\#\text{comp. connesse}(G - \{v\}) \ge 2 > |\{v\}| = 1$).
+    \item Un arco $e \in E$ si dice \emph{ponte} se $G - \{e\}$ è disconnesso. Se $G$ è hamiltoniano, non ci sono ponti.
+\end{itemize}
+
+\noindent \textbf{Osservazione (Vertici di grado $2$):} Se $G$ è hamiltoniano, tutti i vertici di grado $2$ devono avere entrambi i loro archi incidenti inclusi nel circuito hamiltoniano (altrimenti non verrebbero attraversati).
+
+\noindent \textbf{Esempi ed Esercizi sui Grafi Hamiltoniani:}
+\begin{enumerate}
+    \item \textbf{Grafo a "farfalla" (due quadrati uniti in un vertice centrale $v$):} Non è hamiltoniano perché $v$ è un cut-vertex: $\#\text{comp. connesse}(G - \{v\}) = 2 > 1$.
+    \item \textbf{Grafo con vertici $A, B, C, D, E, F, G, H, I, J, K, L, M$ (con $J, K, L, M, E, H$ di grado $2$):} I vertici di grado $2$ forzano l'uso degli archi dei due rombi esterni/interni $(A-J-D-K-C-L-B-M-A)$ e $(F-E-G-H-F)$, che formano due circuiti disgiunti; pertanto non può esistere un unico circuito hamiltoniano che visiti tutti i vertici (incluso $I$).
+    \item \textbf{Grafo di Petersen (10 vertici, ciascuno di grado $3$):} $3 + 3 = 6 < 10$, quindi Ore e Dirac non danno informazioni. Cercando a mano, non esiste un circuito hamiltoniano (il grafo di Petersen è il più piccolo grafo $3$-regolare senza ponti non hamiltoniano).
+    \item \textbf{Ultimo esempio (grafo con 11 vertici di gradi $2, 2, 2, 2, 2, 4, 4, 4, 5, 7$):}
+    \begin{itemize}
+        \item Ha esattamente $2$ vertici di grado dispari ($5$ e $7$), quindi \textbf{ammette un cammino (trail) euleriano}.
+        \item \textbf{Non è hamiltoniano:} obbligando il passaggio attraverso tutti i vertici di grado $2$, si è costretti ad attraversare almeno $3$ archi incidenti al vertice centrale di grado $7$, il che è impossibile in un circuito hamiltoniano perché non si può passare due volte sullo stesso vertice.
+    \end{itemize}
+\end{enumerate}
+
+\end{document}
